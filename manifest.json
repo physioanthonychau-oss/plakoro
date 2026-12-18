@@ -1,0 +1,23 @@
+{
+  "name": "PLAKORO 大肌肉寶可夢對戰",
+  "short_name": "PLAKORO 體能戰",
+  "description": "兒科物理治療大肌肉寶可夢對戰網頁遊戲（14 隻角色・120 項無道具動作）",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f9ff",
+  "theme_color": "#f0f9ff",
+  "icons": [
+    {
+      "src": "assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

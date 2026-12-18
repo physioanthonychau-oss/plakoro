@@ -42,8 +42,17 @@
     vfxTimerId: null,
     finishTimerId: null,
     countdownIntervalId: null,
-    toastMsg: ''
+    toastMsg: '',
+    iosTipDismissed: false
   };
+
+  function isIosSafariNotStandalone() {
+    if (typeof navigator === 'undefined' || typeof window === 'undefined') return false;
+    const ua = navigator.userAgent || '';
+    const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    return isIos && !isStandalone;
+  }
 
   function clearTimers() {
     if (app.aiTimerId) {
@@ -148,16 +157,53 @@
       <header class="topbar">
         <div class="brand">
           <span class="brand-badge">PLAKORO</span>
-          <span>大肌肉寶可夢對戰</span>
+          <span class="brand-text">大肌肉寶可夢對戰</span>
         </div>
         <div class="topbar-actions">
-          <button class="nav-btn ${app.screen === 'setup' ? 'primary' : ''}" data-action="go-setup">🏠 開局設定</button>
-          <button class="nav-btn ${app.screen === 'database' ? 'primary' : ''}" data-action="go-db">📚 120 項動作庫＆照片${photoCount ? ` (${photoCount})` : ''}</button>
-          <button class="nav-btn" data-action="open-sound-lab">✨ 音效＆特效預覽</button>
-          <button class="nav-btn" data-action="toggle-bgm">${bgmMuted ? '🎵 配樂關' : '🎶 配樂開'}</button>
-          <button class="nav-btn" data-action="toggle-mute">${muted ? '🔇 靜音' : '🔊 音效開'}</button>
+          <button class="nav-btn desktop-only-nav ${app.screen === 'setup' ? 'primary' : ''}" data-action="go-setup">🏠 開局設定</button>
+          <button class="nav-btn desktop-only-nav ${app.screen === 'database' ? 'primary' : ''}" data-action="go-db">📚 120 項動作庫＆照片${photoCount ? ` (${photoCount})` : ''}</button>
+          <button class="nav-btn desktop-only-nav" data-action="open-sound-lab">✨ 音效＆特效預覽</button>
+          <button class="nav-btn compact-audio-btn" data-action="toggle-bgm" aria-label="切換背景音樂">${bgmMuted ? '🎵 配樂關' : '🎶 配樂開'}</button>
+          <button class="nav-btn compact-audio-btn" data-action="toggle-mute" aria-label="切換靜音">${muted ? '🔇 靜音' : '🔊 音效開'}</button>
         </div>
       </header>
+    `;
+  }
+
+  function renderIosTabBar() {
+    const photoCount = STORAGE.getPhotoCount();
+    const inBattle = !!(app.battle && app.battle.phase !== 'finished');
+    return `
+      <nav class="ios-tabbar" aria-label="主導覽列">
+        <button class="ios-tab ${app.screen === 'setup' && !app.soundLabOpen ? 'active' : ''}" data-action="go-setup">
+          <span class="ios-tab-icon">🏠</span>
+          <span class="ios-tab-label">開局設定</span>
+        </button>
+        ${inBattle ? `
+          <button class="ios-tab ${app.screen === 'battle' && !app.soundLabOpen ? 'active' : ''}" data-action="go-battle">
+            <span class="ios-tab-icon">⚔️</span>
+            <span class="ios-tab-label">對戰中</span>
+          </button>
+        ` : ''}
+        <button class="ios-tab ${app.screen === 'database' && !app.soundLabOpen ? 'active' : ''}" data-action="go-db">
+          <span class="ios-tab-icon">📚</span>
+          <span class="ios-tab-label">120 動作${photoCount ? `(${photoCount})` : ''}</span>
+        </button>
+        <button class="ios-tab ${app.soundLabOpen ? 'active' : ''}" data-action="open-sound-lab">
+          <span class="ios-tab-icon">✨</span>
+          <span class="ios-tab-label">特效音效</span>
+        </button>
+      </nav>
+    `;
+  }
+
+  function renderIosInstallTip() {
+    if (app.iosTipDismissed || !isIosSafariNotStandalone() || app.screen !== 'setup') return '';
+    return `
+      <div class="ios-install-tip">
+        <span>📱 <strong>iPad／iPhone 全螢幕提示</strong>：點 Safari 底部「分享」→「加入主畫面」，即可像原生 App 般全螢幕操作！</span>
+        <button class="ios-tip-close" data-action="dismiss-ios-tip" aria-label="關閉提示">✕</button>
+      </div>
     `;
   }
 
@@ -323,6 +369,7 @@
     return `
       <div class="modal-backdrop">
         <div class="modal-box">
+          <div class="sheet-handle"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <h2 style="margin:0;font-size:1.25rem">✏️ 自訂 ${poke.name} 招式卡（請選擇剛好 4 張：已選 ${moveIds.length}/4）</h2>
             <button class="nav-btn" data-action="close-loadout" ${moveIds.length !== 4 ? 'disabled' : ''}>完成</button>
@@ -547,6 +594,7 @@
     return `
       <div class="modal-backdrop">
         <div class="modal-box">
+          <div class="sheet-handle"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
             <div>
               <span class="tag" style="background:#dbeafe;color:#1e40af;margin-right:6px">${active.label}</span>
@@ -641,6 +689,7 @@
     return `
       <div class="modal-backdrop">
         <div class="modal-box defense-modal">
+          <div class="sheet-handle"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
             <span class="tag" style="background:#0284c7;color:#fff;font-size:0.86rem;padding:4px 12px">🛡️ 防禦姿勢挑戰（${DATA.INTENSITIES[ex.intensity].label}）</span>
             <span class="tag" style="background:#e0f2fe;color:#075985">${defender.label} 防守中・${postureObj.icon} ${ex.posture}</span>
@@ -894,6 +943,7 @@
     return `
       <div class="modal-backdrop">
         <div class="modal-box">
+          <div class="sheet-handle"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
             <h2 style="margin:0;font-size:1.25rem">✨ 寶可夢元素特效 ＆ 音效試看室</h2>
             <button class="nav-btn" data-action="close-sound-lab">關閉</button>
@@ -941,9 +991,13 @@
 
     root.innerHTML = `
       ${renderTopbar()}
-      <main class="app-container">${body}</main>
+      <main class="app-container">
+        ${renderIosInstallTip()}
+        ${body}
+      </main>
+      ${renderIosTabBar()}
       ${renderSoundLabModal()}
-      ${app.toastMsg ? `<div style="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 20px;border-radius:99px;font-weight:800;z-index:200;box-shadow:0 8px 20px rgba(0,0,0,0.25)">${app.toastMsg}</div>` : ''}
+      ${app.toastMsg ? `<div class="ios-toast">${app.toastMsg}</div>` : ''}
     `;
 
     // 若處於 AI 思考階段，安排自動執行 AI 回合（若剛播完玩家特效，稍微多等一下讓特效完整呈現）
@@ -1108,11 +1162,27 @@
       render();
       return;
     }
+    if (action === 'dismiss-ios-tip') {
+      app.iosTipDismissed = true;
+      render();
+      return;
+    }
+    if (action === 'go-battle') {
+      if (app.battle) {
+        AUDIO.click();
+        app.soundLabOpen = false;
+        app.screen = 'battle';
+        AUDIO.startBattleBgm();
+        render();
+      }
+      return;
+    }
     if (action === 'go-setup') {
       clearTimers();
       AUDIO.stopBattleBgm();
       AUDIO.stopVictory();
       AUDIO.click();
+      app.soundLabOpen = false;
       app.screen = 'setup';
       render();
       return;
@@ -1122,6 +1192,7 @@
       AUDIO.stopBattleBgm();
       AUDIO.stopVictory();
       AUDIO.click();
+      app.soundLabOpen = false;
       app.screen = 'database';
       render();
       return;
