@@ -463,10 +463,12 @@ window.PLAKORO_ENGINE = (function () {
   }
 
   function runAITurn(state) {
+    if (!state || state.phase !== 'ai_thinking') return null;
     const aiIdx = state.activePlayerIndex;
     const childIdx = 1 - aiIdx;
     const ai = state.players[aiIdx];
     const child = state.players[childIdx];
+    if (!ai || !ai.isAI) return null;
 
     const available = ai.moves.filter((m) => m.id !== ai.lastUsedMoveId);
     const move = pickRandom(available.length ? available : ai.moves);
@@ -552,9 +554,12 @@ window.PLAKORO_ENGINE = (function () {
   }
 
   function applyFinalDamage(state, attackerIdx, defenderIdx, move, rawDamage, shieldBlock, isPerfect, bonusAchieved, effectsText, defenseResult, meta) {
+    if (attackerIdx === defenderIdx) return;
     const attacker = state.players[attackerIdx];
     const defender = state.players[defenderIdx];
-    const finalDamage = Math.max(0, rawDamage - shieldBlock);
+    const safeRaw = Math.max(0, rawDamage || 0);
+    const safeBlock = Math.max(0, shieldBlock || 0);
+    const finalDamage = Math.max(0, safeRaw - safeBlock);
     const effs = (effectsText || []).slice();
 
     // 消耗先前已生效的蓄力／減攻／既有護盾
@@ -564,7 +569,10 @@ window.PLAKORO_ENGINE = (function () {
       if (meta.consumedDefenderShield) defender.selfShield = 0;
     }
 
-    // 僅扣減防守方 HP（絕不扣減攻擊方 HP）
+    const attackerHpBefore = attacker.hp;
+    const defenderHpBefore = defender.hp;
+
+    // 僅扣減防守方 HP（防禦成功只減傷，絕對不會反彈或扣減攻擊方 HP）
     if (finalDamage > 0) {
       attacker.totalDamageDealt += finalDamage;
       if (state.config.ruleMode === 'hp') {
@@ -640,7 +648,11 @@ window.PLAKORO_ENGINE = (function () {
       defenseResult: shieldBlock > 0 ? defenseResult : null,
       healAmt: actualHealed,
       buffAmt: (meta && meta.buffAmt) || 0,
-      selfShieldAmt: (meta && meta.selfShieldAmt) || 0
+      selfShieldAmt: (meta && meta.selfShieldAmt) || 0,
+      attackerHpBefore,
+      attackerHpAfter: attacker.hp,
+      defenderHpBefore,
+      defenderHpAfter: defender.hp
     };
 
     finishTurn(state);

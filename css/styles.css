@@ -437,7 +437,8 @@ button:disabled {
 .vfx-projectile.rtl.blocked {
   animation: flyRTLBlocked 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.vfx-projectile.rtl .vfx-proj-svg {
+.vfx-projectile.rtl .vfx-proj-svg,
+.vfx-projectile.rtl .proj-img {
   transform: scaleX(-1);
 }
 @keyframes flyLTR {
@@ -1516,6 +1517,118 @@ button:disabled {
 }
 .battle-log-strip div { margin-bottom: 4px; }
 
+/* ==================== 對戰精簡頂列 + 固定對戰舞台 + 防禦角色對照條 ==================== */
+.app-container.in-battle {
+  padding-top: calc(8px + env(safe-area-inset-top));
+}
+
+.battle-schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.battle-schedule-row .schedule-bar {
+  flex: 1;
+  margin-bottom: 0;
+}
+.battle-mini-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.mini-tool-btn {
+  min-height: 34px;
+  width: 36px;
+  padding: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #cbd5e1;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 固定雙方角色對戰框：小朋友向下滑選招式時始終看得到寶可夢與血量 */
+.battle-stage-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: linear-gradient(180deg, rgba(240, 249, 255, 0.96) 0%, rgba(254, 252, 232, 0.92) 86%, rgba(254, 252, 232, 0) 100%);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  margin: 0 -18px 10px;
+  padding: calc(6px + env(safe-area-inset-top)) 18px 8px;
+  border-bottom: 1.5px solid rgba(148, 163, 184, 0.22);
+}
+.battle-stage-sticky .battle-stage {
+  margin-bottom: 0;
+}
+
+.ai-turn-card {
+  text-align: center;
+  padding: 20px 16px;
+  border-color: #93c5fd;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+}
+
+/* 防禦彈窗「攻擊方 ➔ 防禦方」雙角色對照條 */
+.defense-matchup-bar {
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.defense-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  min-width: 0;
+}
+.defense-side.atk {
+  background: #fff1f2;
+  border-color: #fda4af;
+}
+.defense-side.def {
+  background: #f0f9ff;
+  border-color: #38bdf8;
+}
+.defense-side .poke-sprite {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+.defense-role {
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #475569;
+}
+.defense-side.atk .defense-role { color: #be123c; }
+.defense-side.def .defense-role { color: #0369a1; }
+.defense-name {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+.defense-sub {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #334155;
+}
+.defense-arrow {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #0284c7;
+}
+
 /* ==================== iOS / iPadOS 原生視覺元件 ==================== */
 .sheet-handle {
   display: none;
@@ -1580,6 +1693,10 @@ button:disabled {
 @media (min-width: 769px) and (max-width: 1180px) {
   .app-container {
     padding: 14px 16px 36px;
+  }
+  .battle-stage-sticky {
+    margin: 0 -16px 10px;
+    padding: calc(6px + env(safe-area-inset-top)) 16px 8px;
   }
   .hero-banner {
     padding: 18px 16px;
@@ -1672,6 +1789,33 @@ button:disabled {
   .app-container {
     padding: 8px 10px calc(76px + env(safe-area-inset-bottom));
   }
+  .app-container.in-battle {
+    padding-top: calc(6px + env(safe-area-inset-top));
+  }
+  .battle-stage-sticky {
+    margin: 0 -10px 8px;
+    padding: calc(4px + env(safe-area-inset-top)) 10px 6px;
+  }
+  .battle-schedule-row {
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .mini-tool-btn {
+    min-height: 29px;
+    width: 30px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+  }
+  .defense-side {
+    padding: 6px;
+    gap: 5px;
+  }
+  .defense-side .poke-sprite {
+    width: 38px;
+    height: 38px;
+  }
+  .defense-name { font-size: 0.84rem; }
+  .defense-sub { font-size: 0.68rem; }
   .card {
     padding: 12px;
     border-radius: 18px;

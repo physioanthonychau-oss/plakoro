@@ -150,6 +150,8 @@
   }
 
   function renderTopbar() {
+    // 進入對戰畫面後自動收起最上方橫條，把畫面空間留給角色與招式卡
+    if (app.screen === 'battle') return '';
     const photoCount = STORAGE.getPhotoCount();
     const muted = AUDIO.isMuted();
     const bgmMuted = AUDIO.isBgmMuted();
@@ -410,26 +412,37 @@
     const step1State = b.phase === 'select_move' ? 'active' : 'done';
     const step2State = b.phase === 'perform_action' ? 'active' : (b.phase === 'defense_posture' ? 'done' : '');
     const step3State = b.phase === 'defense_posture' ? 'active' : '';
+    const muted = AUDIO.isMuted();
+    const bgmMuted = AUDIO.isBgmMuted();
 
     return `
-      <!-- 視覺 3 步驟流程條 -->
-      <div class="schedule-bar">
-        <div class="schedule-step ${step1State}"><span class="step-long">① 選招式卡</span><span class="step-short">① 選招式</span></div>
-        <div class="schedule-step ${step2State}"><span class="step-long">② 做大肌肉動作</span><span class="step-short">② 做動作</span></div>
-        <div class="schedule-step ${step3State}"><span class="step-long">${b.config.defenseEnabled ? '③ 防禦姿勢與結算' : '③ 元素攻擊結算'}</span><span class="step-short">${b.config.defenseEnabled ? '③ 防禦結算' : '③ 攻擊結算'}</span></div>
+      <!-- 精簡步驟條 + 內嵌迷你音效／返回鈕（對戰時取代最上方橫條，不佔高度） -->
+      <div class="battle-schedule-row">
+        <div class="schedule-bar">
+          <div class="schedule-step ${step1State}"><span class="step-long">① 選招式卡</span><span class="step-short">① 選招式</span></div>
+          <div class="schedule-step ${step2State}"><span class="step-long">② 做大肌肉動作</span><span class="step-short">② 做動作</span></div>
+          <div class="schedule-step ${step3State}"><span class="step-long">${b.config.defenseEnabled ? '③ 防禦姿勢與結算' : '③ 元素攻擊結算'}</span><span class="step-short">${b.config.defenseEnabled ? '③ 防禦結算' : '③ 攻擊結算'}</span></div>
+        </div>
+        <div class="battle-mini-tools">
+          <button class="mini-tool-btn desktop-only-nav" data-action="go-setup" title="返回開局設定" aria-label="返回開局設定">🏠</button>
+          <button class="mini-tool-btn" data-action="toggle-bgm" title="切換背景音樂" aria-label="切換背景音樂">${bgmMuted ? '🎵' : '🎶'}</button>
+          <button class="mini-tool-btn" data-action="toggle-mute" title="切換靜音" aria-label="切換靜音">${muted ? '🔇' : '🔊'}</button>
+        </div>
       </div>
 
-      <!-- 雙方對戰舞台（含元素攻擊與防禦護盾特效層） -->
-      <div class="battle-stage">
-        ${renderFighterCard(p1, b)}
-        <div class="vs-center">
-          <div class="vs-badge">VS</div>
-          <div class="round-badge">
-            ${b.config.ruleMode === 'hp' ? `第 ${b.turnNumber} 回合` : `練習 ${Math.min(p1.turnsTaken + 1, b.config.maxRounds)}/${b.config.maxRounds} 輪`}
+      <!-- 固定於上方的雙方對戰框（往下滑挑選招式卡時仍可清楚看到角色與血量） -->
+      <div class="battle-stage-sticky">
+        <div class="battle-stage">
+          ${renderFighterCard(p1, b)}
+          <div class="vs-center">
+            <div class="vs-badge">VS</div>
+            <div class="round-badge">
+              ${b.config.ruleMode === 'hp' ? `第 ${b.turnNumber} 回合` : `練習 ${Math.min(p1.turnsTaken + 1, b.config.maxRounds)}/${b.config.maxRounds} 輪`}
+            </div>
           </div>
+          ${renderFighterCard(p2, b)}
+          ${VFX ? VFX.renderStageOverlay(app.activeVfx) : ''}
         </div>
-        ${renderFighterCard(p2, b)}
-        ${VFX ? VFX.renderStageOverlay(app.activeVfx) : ''}
       </div>
 
       <!-- 狀態訊息橫幅 -->
@@ -438,10 +451,19 @@
       <!-- 招式選擇區 -->
       ${b.phase === 'select_move' ? renderMoveSelectionArea(active, b) : ''}
       ${b.phase === 'ai_thinking' ? `
-        <div class="card" style="text-align:center;padding:34px">
-          <div style="font-size:2.4rem;margin-bottom:8px">🤖✨</div>
-          <h3 style="margin:0 0 6px">${p2.pokemon.name} 正在選擇招式…</h3>
-          <p style="margin:0;color:#64748b;font-weight:700">準備好擺出防禦姿勢囉！</p>
+        <div class="card ai-turn-card">
+          <div style="font-size:2rem;margin-bottom:4px">🤖⚔️</div>
+          <h3 style="margin:0 0 6px;font-size:1.12rem;color:#0f172a">
+            接下來換對手【${p2.pokemon.name}】出招反擊！
+          </h3>
+          <p style="margin:0 0 14px;color:#475569;font-weight:700;font-size:0.9rem">
+            ${b.config.defenseEnabled
+              ? `請 ${p1.label} 先看清楚上方血量變化，準備好擺出防禦姿勢減少 ${p2.pokemon.name} 的攻擊傷害！`
+              : `點擊下方按鈕，讓 ${p2.pokemon.name} 進行本回合攻擊。`}
+          </p>
+          <button class="big-cta" data-action="trigger-ai-turn" ${app.activeVfx ? 'disabled' : ''}>
+            ${app.activeVfx ? '✨ 正在播放攻擊特效…' : (b.config.defenseEnabled ? `🛡️ 換 ${p2.pokemon.name} 出招（開始防禦！）` : `⚔️ 讓 ${p2.pokemon.name} 出招`)}
+          </button>
         </div>
       ` : ''}
 
@@ -685,21 +707,43 @@
     const ex = def.defenseExercise;
     const postureObj = DATA.POSTURES[ex.posture];
     const ui = app.actionUi;
+    const isHpMode = battle.config.ruleMode === 'hp';
+    const dmgFail = def.rawDamage;
+    const dmgAss = Math.max(0, def.rawDamage - 5);
+    const dmgInd = Math.max(0, def.rawDamage - 10);
 
     return `
       <div class="modal-backdrop">
         <div class="modal-box defense-modal">
           <div class="sheet-handle"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
-            <span class="tag" style="background:#0284c7;color:#fff;font-size:0.86rem;padding:4px 12px">🛡️ 防禦姿勢挑戰（${DATA.INTENSITIES[ex.intensity].label}）</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+            <span class="tag" style="background:#0284c7;color:#fff;font-size:0.84rem;padding:4px 12px">🛡️ 防禦減傷挑戰（${DATA.INTENSITIES[ex.intensity].label}）</span>
             <span class="tag" style="background:#e0f2fe;color:#075985">${defender.label} 防守中・${postureObj.icon} ${ex.posture}</span>
           </div>
 
-          <h2 style="margin:4px 0 8px;font-size:1.35rem;color:#0c4a6e">
-            ${attacker.pokemon.name} 使出【${def.move.name}】（預計 ${def.rawDamage} 傷害）！
-          </h2>
-          <p style="margin:0 0 12px;font-weight:800;color:#0369a1">
-            請 ${defender.label} 模仿下方姿勢，用來<strong>抵擋 ${attacker.pokemon.name} 的攻擊傷害</strong>（獨立擋下 10 傷／協助擋下 5 傷）！
+          <!-- 清楚標示「攻擊方 ➔ 防禦方」，避免誤解傷害歸屬 -->
+          <div class="defense-matchup-bar">
+            <div class="defense-side atk">
+              ${DATA.renderPokemonImg(attacker.pokemon.id, { flipX: attacker.index === 0 })}
+              <div>
+                <div class="defense-role">⚔️ 攻擊方</div>
+                <div class="defense-name">${attacker.pokemon.name}</div>
+                <div class="defense-sub">【${def.move.name}】原傷 ${def.rawDamage}</div>
+              </div>
+            </div>
+            <div class="defense-arrow">➔</div>
+            <div class="defense-side def">
+              ${DATA.renderPokemonImg(defender.pokemon.id, { flipX: defender.index === 0 })}
+              <div>
+                <div class="defense-role">🛡️ 防禦方（減傷）</div>
+                <div class="defense-name">${defender.pokemon.name}</div>
+                <div class="defense-sub">${isHpMode ? `目前 HP ${defender.hp}` : defender.label}</div>
+              </div>
+            </div>
+          </div>
+
+          <p style="margin:0 0 10px;font-weight:800;font-size:0.9rem;color:#0369a1">
+            請 ${defender.label} 模仿下方姿勢，<strong>減低 ${attacker.pokemon.name} 對 ${defender.pokemon.name} 造成的傷害</strong>（獨立擋下 10 傷／協助擋下 5 傷，不會反彈）：
           </p>
 
           <div class="kid-cue-box">「${ex.cue}」</div>
@@ -724,16 +768,16 @@
           <div class="therapist-panel">
             <div class="judge-grid">
               <button class="judge-btn fail" data-action="judge-defense" data-res="failed">
-                <span>❌ 未能完成／略過</span>
-                <small>未擋下：${defender.pokemon.name} 受到 ${def.rawDamage} 傷害</small>
+                <span>❌ 未能完成</span>
+                <small>${defender.pokemon.name}受 ${dmgFail} 傷${isHpMode ? ` (${defender.hp}→${Math.max(0, defender.hp - dmgFail)})` : ''}</small>
               </button>
               <button class="judge-btn assisted" data-action="judge-defense" data-res="assisted">
-                <span>🤝 協助完成防禦</span>
-                <small>擋下 5 傷：${defender.pokemon.name} 僅受 ${Math.max(0, def.rawDamage - 5)} 傷害</small>
+                <span>🤝 協助防禦</span>
+                <small>擋 5 傷！${defender.pokemon.name}受 ${dmgAss}${isHpMode ? ` (${defender.hp}→${Math.max(0, defender.hp - dmgAss)})` : ''}</small>
               </button>
               <button class="judge-btn independent" data-action="judge-defense" data-res="independent">
-                <span>🛡️ 獨立完成防禦</span>
-                <small>擋下 10 傷：${defender.pokemon.name} 僅受 ${Math.max(0, def.rawDamage - 10)} 傷害</small>
+                <span>🛡️ 獨立防禦</span>
+                <small>擋 10 傷！${defender.pokemon.name}受 ${dmgInd}${isHpMode ? ` (${defender.hp}→${Math.max(0, defender.hp - dmgInd)})` : ''}</small>
               </button>
             </div>
           </div>
@@ -991,37 +1035,14 @@
 
     root.innerHTML = `
       ${renderTopbar()}
-      <main class="app-container">
-        ${renderIosInstallTip()}
+      <main class="app-container ${app.screen === 'battle' ? 'in-battle' : ''}">
+        ${app.screen === 'battle' ? '' : renderIosInstallTip()}
         ${body}
       </main>
       ${renderIosTabBar()}
       ${renderSoundLabModal()}
       ${app.toastMsg ? `<div class="ios-toast">${app.toastMsg}</div>` : ''}
     `;
-
-    // 若處於 AI 思考階段，安排自動執行 AI 回合（若剛播完玩家特效，稍微多等一下讓特效完整呈現）
-    if (app.screen === 'battle' && app.battle && app.battle.phase === 'ai_thinking' && !app.aiTimerId) {
-      const waitMs = app.activeVfx ? 1450 : 900;
-      app.aiTimerId = setTimeout(() => {
-        app.aiTimerId = null;
-        if (!app.battle || app.battle.phase !== 'ai_thinking') return;
-        const res = ENGINE.runAITurn(app.battle);
-        if (res && res.triggeredDefense) {
-          AUDIO.elementAttack(res.move.type);
-          initActionModalState(app.battle.pendingDefense.defenseExercise);
-          render();
-        } else {
-          const ended = app.battle.phase === 'finished';
-          triggerVfxPlayback(app.battle.lastVfx, ended ? () => {
-            AUDIO.victory();
-            app.screen = 'summary';
-            render();
-          } : null);
-          render();
-        }
-      }, waitMs);
-    }
   }
 
   function startCountdown() {
@@ -1326,6 +1347,23 @@
         initActionModalState(app.battle.pendingDefense.defenseExercise);
         render();
       } else {
+        const ended = app.battle.phase === 'finished';
+        triggerVfxPlayback(app.battle.lastVfx, ended ? () => {
+          AUDIO.victory();
+          app.screen = 'summary';
+          render();
+        } : null);
+        render();
+      }
+    } else if (action === 'trigger-ai-turn') {
+      if (!app.battle || app.battle.phase !== 'ai_thinking' || app.activeVfx) return;
+      AUDIO.click();
+      const res = ENGINE.runAITurn(app.battle);
+      if (res && res.triggeredDefense) {
+        AUDIO.elementAttack(res.move.type);
+        initActionModalState(app.battle.pendingDefense.defenseExercise);
+        render();
+      } else if (res) {
         const ended = app.battle.phase === 'finished';
         triggerVfxPlayback(app.battle.lastVfx, ended ? () => {
           AUDIO.victory();
