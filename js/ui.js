@@ -414,9 +414,9 @@
     return `
       <!-- 視覺 3 步驟流程條 -->
       <div class="schedule-bar">
-        <div class="schedule-step ${step1State}">① 選招式卡</div>
-        <div class="schedule-step ${step2State}">② 做大肌肉動作</div>
-        <div class="schedule-step ${step3State}">${b.config.defenseEnabled ? '③ 防禦姿勢與結算' : '③ 元素攻擊結算'}</div>
+        <div class="schedule-step ${step1State}"><span class="step-long">① 選招式卡</span><span class="step-short">① 選招式</span></div>
+        <div class="schedule-step ${step2State}"><span class="step-long">② 做大肌肉動作</span><span class="step-short">② 做動作</span></div>
+        <div class="schedule-step ${step3State}"><span class="step-long">${b.config.defenseEnabled ? '③ 防禦姿勢與結算' : '③ 元素攻擊結算'}</span><span class="step-short">${b.config.defenseEnabled ? '③ 防禦結算' : '③ 攻擊結算'}</span></div>
       </div>
 
       <!-- 雙方對戰舞台（含元素攻擊與防禦護盾特效層） -->
@@ -504,8 +504,8 @@
               <span class="fighter-name">${player.pokemon.name}</span>
               ${roleTagHtml}
             </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
-              <span style="font-size:0.8rem;font-weight:800;color:#475569">${player.label}</span>
+            <div class="fighter-meta-row" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+              <span class="fighter-sub-label" style="font-size:0.8rem;font-weight:800;color:#475569">${player.label}</span>
               ${renderTypeTag(player.pokemon.type)}
               ${!player.isAI ? `<span class="tag" style="background:${diffObj.bg};color:#0f172a;border:1px solid ${diffObj.border}">${diffObj.short}難度</span>` : ''}
             </div>

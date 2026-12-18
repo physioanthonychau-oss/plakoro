@@ -1572,6 +1572,9 @@ button:disabled {
 .ios-tabbar {
   display: none;
 }
+.step-short {
+  display: none;
+}
 
 /* ==================== iPadOS（769px – 1180px）觸控與單頁免捲動優化 ==================== */
 @media (min-width: 769px) and (max-width: 1180px) {
@@ -1633,34 +1636,54 @@ button:disabled {
   .desktop-only-nav {
     display: none !important;
   }
+  /* 手機頂部列不固定、超精簡單行（~44px），完全不擋遊戲畫面 */
+  .topbar {
+    position: static;
+    padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.72);
+  }
   .brand {
-    font-size: 1rem;
-    gap: 8px;
+    font-size: 0.9rem;
+    gap: 6px;
+  }
+  .brand-badge {
+    font-size: 0.8rem;
+    padding: 3px 9px;
+    border-radius: 10px;
+    box-shadow: 0 2px 0 #c2410c;
   }
   .brand-text {
-    font-size: 0.94rem;
+    display: none;
+  }
+  .topbar-actions {
+    flex-wrap: nowrap;
+    gap: 6px;
   }
   .compact-audio-btn {
-    padding: 6px 10px;
-    font-size: 0.8rem;
-    min-height: 38px;
-    border-radius: 10px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+    min-height: 32px;
+    border-radius: 99px;
+    border-width: 1.5px;
+    white-space: nowrap;
   }
 
   .app-container {
-    padding: 12px 12px calc(92px + env(safe-area-inset-bottom));
+    padding: 8px 10px calc(76px + env(safe-area-inset-bottom));
   }
   .card {
-    padding: 14px;
-    border-radius: 20px;
+    padding: 12px;
+    border-radius: 18px;
   }
   .hero-banner {
-    padding: 16px 14px;
+    padding: 14px 12px;
+    margin-bottom: 10px;
   }
-  .hero-banner h1 { font-size: 1.38rem; }
-  .hero-banner p { font-size: 0.84rem; }
+  .hero-banner h1 { font-size: 1.32rem; }
+  .hero-banner p { font-size: 0.82rem; }
 
-  /* 底部毛玻璃 Tab Bar */
+  /* 底部精簡毛玻璃 Tab Bar */
   .ios-tabbar {
     display: flex;
     position: fixed;
@@ -1668,11 +1691,11 @@ button:disabled {
     right: 0;
     bottom: 0;
     z-index: 60;
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.88);
     -webkit-backdrop-filter: saturate(180%) blur(22px);
     backdrop-filter: saturate(180%) blur(22px);
     border-top: 1px solid rgba(148, 163, 184, 0.35);
-    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    padding: 4px 6px calc(5px + env(safe-area-inset-bottom));
     justify-content: space-around;
     align-items: center;
   }
@@ -1682,22 +1705,22 @@ button:disabled {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 1px;
     background: transparent;
     color: #64748b;
-    padding: 4px 6px;
-    border-radius: 12px;
-    min-height: 46px;
+    padding: 3px 4px;
+    border-radius: 10px;
+    min-height: 40px;
   }
   .ios-tab.active {
     color: #2563eb;
     background: rgba(37, 99, 235, 0.1);
   }
-  .ios-tab-icon { font-size: 1.25rem; line-height: 1.1; }
-  .ios-tab-label { font-size: 0.72rem; font-weight: 800; }
+  .ios-tab-icon { font-size: 1.12rem; line-height: 1.1; }
+  .ios-tab-label { font-size: 0.68rem; font-weight: 800; }
 
   .ios-toast {
-    bottom: calc(78px + env(safe-area-inset-bottom));
+    bottom: calc(66px + env(safe-area-inset-bottom));
   }
 
   /* 手機版選角網格更緊湊好按 */
@@ -1722,67 +1745,84 @@ button:disabled {
     font-size: 1.12rem;
   }
 
-  /* 手機版 3 步驟流程條更緊湊 */
-  .schedule-bar { gap: 5px; margin-bottom: 10px; }
+  /* 手機版 3 步驟流程條強制單行超省空間 */
+  .step-long { display: none; }
+  .step-short { display: inline; }
+  .schedule-bar { gap: 4px; margin-bottom: 8px; }
   .schedule-step {
-    padding: 7px 6px;
-    font-size: 0.76rem;
-    border-radius: 11px;
+    padding: 5px 4px;
+    font-size: 0.72rem;
+    border-radius: 9px;
+    border-width: 1.5px;
+    white-space: nowrap;
   }
 
-  /* 手機版對戰舞台維持「左右面對面」配置，確保寶可夢互望與水平元素彈道完整顯示！ */
+  /* 手機版對戰舞台維持「左右面對面」緊湊配置，讓招式卡直接露出一半以上！ */
   .battle-stage {
-    grid-template-columns: 1fr 44px 1fr;
-    gap: 6px;
-    margin-bottom: 12px;
+    grid-template-columns: 1fr 38px 1fr;
+    gap: 5px;
+    margin-bottom: 8px;
   }
   .vs-center { display: block; }
   .vs-badge {
-    width: 38px;
-    height: 38px;
-    font-size: 0.86rem;
-    margin-bottom: 4px;
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+    margin-bottom: 3px;
   }
   .round-badge {
-    font-size: 0.66rem;
-    padding: 2px 5px;
+    font-size: 0.62rem;
+    padding: 2px 4px;
+    border-width: 1.5px;
   }
   .fighter-card {
-    padding: 10px 8px;
-    border-radius: 16px;
-    border-width: 2.5px;
+    padding: 8px 6px;
+    border-radius: 14px;
+    border-width: 2px;
   }
   .fighter-top {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 6px;
+    gap: 4px;
   }
   .fighter-avatar {
-    width: 72px;
-    height: 72px;
-    border-radius: 16px;
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    padding: 3px;
   }
-  .fighter-avatar .poke-sprite { width: 62px; height: 62px; }
+  .fighter-avatar .poke-sprite { width: 52px; height: 52px; }
   .fighter-info { width: 100%; }
   .fighter-name-row {
-    flex-direction: column;
-    gap: 3px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 2px;
   }
-  .fighter-name { font-size: 0.96rem; }
-  .turn-tag { font-size: 0.66rem; padding: 2px 7px; }
-  .hp-bar-outer { height: 13px; margin: 4px 0 3px; }
-  .hp-text { font-size: 0.72rem; }
-  .status-row { justify-content: center; margin-top: 4px; min-height: 18px; }
-  .status-chip { font-size: 0.66rem; padding: 2px 6px; }
-  .proj-img { width: 64px; height: 64px; }
-  .vfx-float-num { font-size: 1.25rem; }
-  .shield-bubble-img { width: 84px; height: 84px; }
+  .fighter-name { font-size: 0.92rem; }
+  .fighter-meta-row {
+    justify-content: center;
+    gap: 3px !important;
+    margin-bottom: 2px !important;
+  }
+  .fighter-sub-label { display: none; }
+  .turn-tag { font-size: 0.62rem; padding: 1px 6px; }
+  .hp-bar-outer { height: 11px; margin: 3px 0 2px; border-width: 1.5px; }
+  .hp-text { font-size: 0.68rem; }
+  .status-row { justify-content: center; margin-top: 3px; min-height: 0; }
+  .status-chip { font-size: 0.64rem; padding: 2px 6px; }
+  .proj-img { width: 60px; height: 60px; }
+  .vfx-float-num { font-size: 1.2rem; }
+  .shield-bubble-img { width: 78px; height: 78px; }
 
   .fx-banner {
-    font-size: 0.88rem;
-    padding: 9px 12px;
-    margin-bottom: 10px;
+    font-size: 0.82rem;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    border-width: 2px;
   }
 
   /* 手機版招式卡單欄好閱讀 */
