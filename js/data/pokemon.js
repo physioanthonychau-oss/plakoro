@@ -7,7 +7,7 @@ window.PLAKORO_DATA.TYPES = {
   火: { name: '火', icon: '🔥', color: '#ef4444', bg: '#fee2e2', text: '#991b1b' },
   水: { name: '水', icon: '💧', color: '#3b82f6', bg: '#dbeafe', text: '#1e40af' },
   草: { name: '草', icon: '🌿', color: '#22c55e', bg: '#dcfce7', text: '#166534' },
-  無色: { name: '無色', icon: '⭐', color: '#a855f7', bg: '#f3e8ff', text: '#6b21a8' },
+  一般: { name: '一般', icon: '⭐', color: '#a855f7', bg: '#f3e8ff', text: '#6b21a8' },
   鋼: { name: '鋼', icon: '🛡️', color: '#64748b', bg: '#f1f5f9', text: '#334155' },
   超: { name: '超', icon: '🔮', color: '#ec4899', bg: '#fce7f3', text: '#9d174d' },
   惡: { name: '惡', icon: '🌙', color: '#475569', bg: '#e2e8f0', text: '#1e293b' },
@@ -335,7 +335,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 20 }
       },
       {
-        id: 'pika-5', name: '電光一閃', jp: 'でんこうせっか', type: '無色', tier: 1, defaultSelected: false,
+        id: 'pika-5', name: '電光一閃', jp: 'でんこうせっか', type: '一般', tier: 1, defaultSelected: false,
         baseDamage: 15,
         baseDesc: '快速衝撞，造成 15 傷害',
         bonusDesc: '✨ 閃電加速：下回合自己的傷害 ＋10',
@@ -395,7 +395,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 20 }
       },
       {
-        id: 'char-5', name: '抓', jp: 'ひっかく', type: '無色', tier: 1, defaultSelected: false,
+        id: 'char-5', name: '抓', jp: 'ひっかく', type: '一般', tier: 1, defaultSelected: false,
         baseDamage: 15,
         baseDesc: '銳利一抓，造成 15 傷害',
         bonusDesc: '✨ 追加 ＋10 傷害（共 25）',
@@ -536,14 +536,14 @@ window.PLAKORO_DATA.POKEMON = [
     id: 'eevee',
     name: '伊布',
     jpName: 'イーブイ',
-    type: '無色',
+    type: '一般',
     weakness: '格鬥',
     accent: '#d97706',
     bgGrad: 'linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%)',
     tagline: '百搭全能・靈活衝刺',
     moves: [
       {
-        id: 'eeve-1', name: '撞擊', jp: 'たいあたり', type: '無色', tier: 1, defaultSelected: true,
+        id: 'eeve-1', name: '撞擊', jp: 'たいあたり', type: '一般', tier: 1, defaultSelected: true,
         baseDamage: 15,
         baseDesc: '元氣撞擊，造成 15 傷害',
         bonusDesc: '✨ 追加 ＋15 傷害（共 30）',
@@ -559,7 +559,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { oppDebuff: 15 }
       },
       {
-        id: 'eeve-3', name: '歡快跳躍', jp: 'はねまわる', type: '無色', tier: 2, defaultSelected: true,
+        id: 'eeve-3', name: '歡快跳躍', jp: 'はねまわる', type: '一般', tier: 2, defaultSelected: true,
         baseDamage: 20,
         baseDesc: '彈跳攻擊，造成 20 傷害',
         bonusDesc: '✨ 活力爆發：追加 ＋25 傷害（共 45）',
@@ -567,7 +567,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 25 }
       },
       {
-        id: 'eeve-4', name: '全力衝刺', jp: 'ぜんりょくダッシュ', type: '無色', tier: 3, defaultSelected: true,
+        id: 'eeve-4', name: '全力衝刺', jp: 'ぜんりょくダッシュ', type: '一般', tier: 3, defaultSelected: true,
         baseDamage: 35,
         baseDesc: '全力飛撲，造成 35 傷害',
         bonusDesc: '✨ 極速衝擊：追加 ＋20 傷害（共 55）',
@@ -575,7 +575,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 20 }
       },
       {
-        id: 'eeve-5', name: '搖尾巴拍打', jp: 'しっぽではたく', type: '無色', tier: 1, defaultSelected: false,
+        id: 'eeve-5', name: '搖尾巴拍打', jp: 'しっぽではたく', type: '一般', tier: 1, defaultSelected: false,
         baseDamage: 15,
         baseDesc: '尾巴輕拍，造成 15 傷害',
         bonusDesc: '✨ 追加 ＋10 傷害（共 25）',
@@ -596,14 +596,14 @@ window.PLAKORO_DATA.POKEMON = [
     id: 'jigglypuff',
     name: '胖丁',
     jpName: 'プリン',
-    type: '無色',
+    type: '一般',
     weakness: '鋼',
     accent: '#ec4899',
     bgGrad: 'linear-gradient(135deg, #fce7f3 0%, #f9a8d4 100%)',
     tagline: '甜美歌聲・彈彈防禦',
     moves: [
       {
-        id: 'jigg-1', name: '連環巴掌', jp: 'おうふくビンタ', type: '無色', tier: 1, defaultSelected: true,
+        id: 'jigg-1', name: '連環巴掌', jp: 'おうふくビンタ', type: '一般', tier: 1, defaultSelected: true,
         baseDamage: 15,
         baseDesc: '連續拍打，造成 15 傷害',
         bonusDesc: '✨ 連續拍拍：追加 ＋15 傷害（共 30）',
@@ -611,7 +611,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 15 }
       },
       {
-        id: 'jigg-2', name: '唱歌', jp: 'うたう', type: '無色', tier: 1, defaultSelected: true,
+        id: 'jigg-2', name: '唱歌', jp: 'うたう', type: '一般', tier: 1, defaultSelected: true,
         baseDamage: 0,
         baseDesc: '【純控制】對手下回合傷害 －10',
         bonusDesc: '✨ 甜美催眠：1P 讓電腦睡著停 1 回合／2P 對手下回 －15 傷',
@@ -619,7 +619,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { control: 'sleep', pvpDebuff: 15 }
       },
       {
-        id: 'jigg-3', name: '變圓', jp: 'まるくなる', type: '無色', tier: 1, defaultSelected: true,
+        id: 'jigg-3', name: '變圓', jp: 'まるくなる', type: '一般', tier: 1, defaultSelected: true,
         baseDamage: 0,
         baseDesc: '【純輔助】下回合自己受擊 －15 傷害',
         bonusDesc: '✨ 彈彈護盾：下回合 －20 傷害並回復 10 HP',
@@ -627,7 +627,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { selfShield: 20, heal: 10 }
       },
       {
-        id: 'jigg-4', name: '泰山壓頂', jp: 'のしかかり', type: '無色', tier: 3, defaultSelected: true,
+        id: 'jigg-4', name: '泰山壓頂', jp: 'のしかかり', type: '一般', tier: 3, defaultSelected: true,
         baseDamage: 30,
         baseDesc: '圓滾滾重壓，造成 30 傷害',
         bonusDesc: '✨ 重磅壓制：追加 ＋20 傷害（共 50）',
@@ -635,7 +635,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 20 }
       },
       {
-        id: 'jigg-5', name: '拍擊', jp: 'はたく', type: '無色', tier: 1, defaultSelected: false,
+        id: 'jigg-5', name: '拍擊', jp: 'はたく', type: '一般', tier: 1, defaultSelected: false,
         baseDamage: 15,
         baseDesc: '輕快拍擊，造成 15 傷害',
         bonusDesc: '✨ 追加 ＋10 傷害（共 25）',
@@ -853,7 +853,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 15 }
       },
       {
-        id: 'luca-2', name: '劍舞', jp: 'つるぎのまい', type: '無色', tier: 1, defaultSelected: true,
+        id: 'luca-2', name: '劍舞', jp: 'つるぎのまい', type: '一般', tier: 1, defaultSelected: true,
         baseDamage: 0,
         baseDesc: '【純輔助】下回合自己傷害 ＋15',
         bonusDesc: '✨ 波導覺醒：下回合傷害大增 ＋25！',
@@ -898,14 +898,14 @@ window.PLAKORO_DATA.POKEMON = [
     id: 'chansey',
     name: '吉利蛋',
     jpName: 'ラッキー',
-    type: '無色',
+    type: '一般',
     weakness: '格鬥',
     accent: '#f472b6',
     bgGrad: 'linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 100%)',
     tagline: '溫柔天使・超級補血',
     moves: [
       {
-        id: 'chan-1', name: '拍擊', jp: 'はたく', type: '無色', tier: 1, defaultSelected: true,
+        id: 'chan-1', name: '拍擊', jp: 'はたく', type: '一般', tier: 1, defaultSelected: true,
         baseDamage: 15,
         baseDesc: '輕快拍擊，造成 15 傷害',
         bonusDesc: '✨ 追加 ＋10 傷害（共 25）',
@@ -913,7 +913,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 10 }
       },
       {
-        id: 'chan-2', name: '生蛋', jp: 'タマゴうみ', type: '無色', tier: 1, defaultSelected: true,
+        id: 'chan-2', name: '生蛋', jp: 'タマゴうみ', type: '一般', tier: 1, defaultSelected: true,
         baseDamage: 0,
         baseDesc: '【純補血】回復自己 20 HP',
         bonusDesc: '✨ 滿滿元氣蛋：回復量提升至 30 HP！',
@@ -921,7 +921,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { heal: 30 }
       },
       {
-        id: 'chan-3', name: '變小', jp: 'ちいさくなる', type: '無色', tier: 1, defaultSelected: true,
+        id: 'chan-3', name: '變小', jp: 'ちいさくなる', type: '一般', tier: 1, defaultSelected: true,
         baseDamage: 0,
         baseDesc: '【純防禦】下回合自己受擊 －15 傷害',
         bonusDesc: '✨ 靈巧閃避：下回合受擊 －20 並回復 10 HP',
@@ -929,7 +929,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { selfShield: 20, heal: 10 }
       },
       {
-        id: 'chan-4', name: '捨身衝撞', jp: 'すてみタックル', type: '無色', tier: 3, defaultSelected: true,
+        id: 'chan-4', name: '捨身衝撞', jp: 'すてみタックル', type: '一般', tier: 3, defaultSelected: true,
         baseDamage: 30,
         baseDesc: '全力圓滾撞擊，造成 30 傷害',
         bonusDesc: '✨ 愛心重擊：追加 ＋20 傷害（共 50）',
@@ -937,7 +937,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 20 }
       },
       {
-        id: 'chan-5', name: '唱歌', jp: 'うたう', type: '無色', tier: 1, defaultSelected: false,
+        id: 'chan-5', name: '唱歌', jp: 'うたう', type: '一般', tier: 1, defaultSelected: false,
         baseDamage: 0,
         baseDesc: '【純控制】對手下回合傷害 －10',
         bonusDesc: '✨ 搖籃曲：1P 讓電腦睡著停 1 回合／2P 對手下回 －15 傷',
@@ -1005,7 +1005,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 15 }
       },
       {
-        id: 'drag-6', name: '睡覺', jp: 'ねむる', type: '無色', tier: 1, defaultSelected: false,
+        id: 'drag-6', name: '睡覺', jp: 'ねむる', type: '一般', tier: 1, defaultSelected: false,
         baseDamage: 0,
         baseDesc: '【純補血】回復自己 20 HP',
         bonusDesc: '✨ 飽足午睡：回復 30 HP 並下回受擊 －10',
@@ -1065,7 +1065,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { nextAtkBuff: 25 }
       },
       {
-        id: 'ray-6', name: '神速', jp: 'しんそく', type: '無色', tier: 1, defaultSelected: false,
+        id: 'ray-6', name: '神速', jp: 'しんそく', type: '一般', tier: 1, defaultSelected: false,
         baseDamage: 20,
         baseDesc: '超高速突擊，造成 20 傷害',
         bonusDesc: '✨ 疾風加速：下回合自己傷害 ＋15',
@@ -1093,7 +1093,7 @@ window.PLAKORO_DATA.POKEMON = [
         bonusEffect: { extraDamage: 15 }
       },
       {
-        id: 'gren-2', name: '影子分身', jp: 'かげぶんしん', type: '無色', tier: 1, defaultSelected: true,
+        id: 'gren-2', name: '影子分身', jp: 'かげぶんしん', type: '一般', tier: 1, defaultSelected: true,
         baseDamage: 0,
         baseDesc: '【純防禦】下回合自己受擊 －15 傷害',
         bonusDesc: '✨ 忍術幻影：下回合受擊 －20 且傷害 ＋10',

@@ -35,7 +35,7 @@ window.PLAKORO_VFX = (function () {
       hitClass: 'hit-leaf-burst',
       spark: `${BASE}grass_hit1.png`
     },
-    無色: {
+    一般: {
       cls: 'elem-normal',
       proj: `${BASE}normal_proj.png`,
       projClass: 'proj-punch',
@@ -177,7 +177,7 @@ window.PLAKORO_VFX = (function () {
         </div>
       `;
     }
-    // 預設 2 格逐格命中特效（水、無色、鋼）
+    // 預設 2 格逐格命中特效（水、一般、鋼）
     return `
       <div class="vfx-impact ${defenderSide} ${spec.cls}">
         <div class="vfx-impact-ring"></div>
@@ -189,7 +189,7 @@ window.PLAKORO_VFX = (function () {
 
   function renderStageOverlay(vfx) {
     if (!vfx || vfx.kind === 'miss') return '';
-    const spec = SPRITE_MAP[vfx.moveType] || SPRITE_MAP['無色'];
+    const spec = SPRITE_MAP[vfx.moveType] || SPRITE_MAP['一般'];
     const dir = vfx.attackerIdx === 0 ? 'ltr' : 'rtl';
     const defenderSide = vfx.defenderIdx === 0 ? 'side-left' : 'side-right';
     const attackerSide = vfx.attackerIdx === 0 ? 'side-left' : 'side-right';
@@ -299,7 +299,7 @@ window.PLAKORO_VFX = (function () {
     const typeFallback = {
       火: 'fire_ember', 水: 'water_gun', 雷: 'electric_shock', 草: 'grass_leaf',
       鋼: 'steel_slash', 超: 'psychic_wave', 惡: 'dark_shadow', 格鬥: 'fighting_strike',
-      龍: 'dragon_fury', 無色: 'normal_strike'
+      龍: 'dragon_fury', 一般: 'normal_strike'
     };
     return `${MOVE_GIF_BASE}${typeFallback[move.type] || 'normal_strike'}.gif`;
   }

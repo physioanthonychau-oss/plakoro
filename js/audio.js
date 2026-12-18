@@ -15,7 +15,7 @@ window.PLAKORO_AUDIO = (function () {
     水: 'assets/sfx/water.mp3',
     雷: 'assets/sfx/electric.mp3',
     草: 'assets/sfx/grass.mp3',
-    無色: 'assets/sfx/normal.mp3',
+    一般: 'assets/sfx/normal.mp3',
     鋼: 'assets/sfx/steel.mp3',
     超: 'assets/sfx/psychic.mp3',
     惡: 'assets/sfx/dark.mp3',
@@ -40,7 +40,7 @@ window.PLAKORO_AUDIO = (function () {
 
   // 預先建立 3 條主要音軌
   if (typeof Audio !== 'undefined') {
-    sfxChannel = makeAudioEl(SFX_FILES['無色'], false);
+    sfxChannel = makeAudioEl(SFX_FILES['一般'], false);
     battleBgmAudio = makeAudioEl(SFX_FILES.battleBgm, true);
     victoryAudio = makeAudioEl(SFX_FILES.victory, false);
   }
@@ -207,7 +207,7 @@ window.PLAKORO_AUDIO = (function () {
   }
 
   function playElementAttack(moveType, tier, opts) {
-    const key = SFX_FILES[moveType] ? moveType : '無色';
+    const key = SFX_FILES[moveType] ? moveType : '一般';
     const ok = playSfxFile(key, opts);
     if (!ok) playTone(320, 0.16, 'triangle', 0.16, 0, 140);
   }
@@ -264,7 +264,7 @@ window.PLAKORO_AUDIO = (function () {
       playTone(659.25, 0.15, 'sine', 0.14, 0.12);
       playTone(783.99, 0.24, 'sine', 0.16, 0.24);
     },
-    hit: () => playSfxFile('無色'),
+    hit: () => playSfxFile('一般'),
     elementAttack: playElementAttack,
     defenseShield: playDefenseShield,
     boost: playBoost,

@@ -210,7 +210,7 @@
   }
 
   function renderTypeTag(typeName) {
-    const t = DATA.TYPES[typeName] || DATA.TYPES['無色'];
+    const t = DATA.TYPES[typeName] || DATA.TYPES['一般'];
     return `<span class="poke-type-tag" style="background:${t.bg};color:${t.text};border:1.5px solid ${t.color}">${t.icon} ${t.name}</span>`;
   }
 
@@ -986,7 +986,7 @@
       { type: '水', title: '💧 水屬性（water.mp3）', desc: '水系攻擊音效（Water Sport）' },
       { type: '雷', title: '⚡ 雷屬性（electric.mp3）', desc: '雷電攻擊音效（Thunderbolt）' },
       { type: '草', title: '🌿 草屬性（grass.mp3）', desc: '草系攻擊音效（Leaf Blade）' },
-      { type: '無色', title: '⭐ 一般／無色（normal.mp3）', desc: '一般攻擊音效（Mega Punch）' },
+      { type: '一般', title: '⭐ 一般屬性（normal.mp3）', desc: '一般攻擊音效（Mega Punch）' },
       { type: '鋼', title: '🛡️ 鋼屬性（steel.mp3）', desc: '鋼系攻擊音效（Steel Wing）' },
       { type: '超', title: '🔮 超能力（psychic.mp3）', desc: '超能攻擊音效（Psych Up）' },
       { type: '惡', title: '🌙 惡屬性（dark.mp3）', desc: '惡系攻擊音效（Crunch）' }
