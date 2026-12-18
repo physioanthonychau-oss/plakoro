@@ -261,8 +261,59 @@ window.PLAKORO_VFX = (function () {
     `;
   }
 
+  const MOVE_GIF_BASE = `${BASE}moves/`;
+  const MOVE_GIF_MAP = {
+    'pika-1': 'electric_shock', 'pika-2': 'electric_wave', 'pika-3': 'steel_slash',
+    'pika-4': 'electric_bolt',  'pika-5': 'normal_speed',  'pika-6': 'electric_bolt',
+    'char-1': 'fire_ember',     'char-2': 'fire_boost',    'char-3': 'fire_fang',
+    'char-4': 'fire_blast',     'char-5': 'normal_strike', 'char-6': 'fire_blast',
+    'squi-1': 'water_gun',      'squi-2': 'shield_def',    'squi-3': 'water_pulse',
+    'squi-4': 'water_bubble',   'squi-5': 'dark_bite',     'squi-6': 'water_rain',
+    'bulb-1': 'grass_vine',     'bulb-2': 'grass_growth',  'bulb-3': 'grass_leaf',
+    'bulb-4': 'grass_drain',    'bulb-5': 'grass_drain',   'bulb-6': 'grass_vine',
+    'eeve-1': 'normal_strike',  'eeve-2': 'sleep_song',    'eeve-3': 'normal_speed',
+    'eeve-4': 'normal_speed',   'eeve-5': 'normal_strike', 'eeve-6': 'dark_bite',
+    'jigg-1': 'normal_strike',  'jigg-2': 'sleep_song',    'jigg-3': 'shield_def',
+    'jigg-4': 'normal_strike',  'jigg-5': 'normal_strike', 'jigg-6': 'psychic_heal',
+    'mew-1':  'psychic_wave',   'mew-2':  'psychic_boost', 'mew-3':  'psychic_wave',
+    'mew-4':  'psychic_wave',   'mew-5':  'psychic_heal',  'mew-6':  'fighting_aura',
+    'gen-1':  'dark_shadow',    'gen-2':  'sleep_song',    'gen-3':  'dark_bite',
+    'gen-4':  'dark_shadow',    'gen-5':  'psychic_heal',  'gen-6':  'psychic_boost',
+    'meta-1': 'steel_slash',    'meta-2': 'shield_def',    'meta-3': 'psychic_wave',
+    'meta-4': 'steel_punch',    'meta-5': 'steel_punch',   'meta-6': 'steel_punch',
+    'luca-1': 'fighting_strike','luca-2': 'psychic_boost', 'luca-3': 'fighting_aura',
+    'luca-4': 'fighting_strike','luca-5': 'steel_sound',   'luca-6': 'fighting_strike',
+    'chan-1': 'normal_strike',  'chan-2': 'psychic_heal',  'chan-3': 'shield_def',
+    'chan-4': 'normal_strike',  'chan-5': 'sleep_song',    'chan-6': 'psychic_heal',
+    'drag-1': 'dragon_fury',    'drag-2': 'psychic_boost', 'drag-3': 'electric_punch',
+    'drag-4': 'dragon_fury',    'drag-5': 'fire_punch',    'drag-6': 'psychic_heal',
+    'ray-1':  'dragon_fury',    'ray-2':  'dragon_fury',   'ray-3':  'fire_blast',
+    'ray-4':  'dragon_fury',    'ray-5':  'psychic_boost', 'ray-6':  'normal_speed',
+    'gren-1': 'water_shuriken', 'gren-2': 'shield_def',    'gren-3': 'dark_slash',
+    'gren-4': 'water_gun',      'gren-5': 'water_pulse',   'gren-6': 'dark_slash'
+  };
+
+  function getMoveGifUrl(move) {
+    if (!move) return `${MOVE_GIF_BASE}normal_strike.gif`;
+    if (MOVE_GIF_MAP[move.id]) return `${MOVE_GIF_BASE}${MOVE_GIF_MAP[move.id]}.gif`;
+    const typeFallback = {
+      火: 'fire_ember', 水: 'water_gun', 雷: 'electric_shock', 草: 'grass_leaf',
+      鋼: 'steel_slash', 超: 'psychic_wave', 惡: 'dark_shadow', 格鬥: 'fighting_strike',
+      龍: 'dragon_fury', 無色: 'normal_strike'
+    };
+    return `${MOVE_GIF_BASE}${typeFallback[move.type] || 'normal_strike'}.gif`;
+  }
+
+  function renderMoveGif(move, extraCls) {
+    const src = getMoveGifUrl(move);
+    const alt = move ? `${move.name}特效` : '招式特效';
+    return `<img class="move-vfx-gif ${extraCls || ''}" src="${src}" alt="${alt}" decoding="async" />`;
+  }
+
   return {
     SPRITE_MAP,
+    getMoveGifUrl,
+    renderMoveGif,
     renderStageOverlay
   };
 })();

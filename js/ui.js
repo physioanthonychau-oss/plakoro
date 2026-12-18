@@ -384,7 +384,10 @@
                 <button class="move-card" style="${selected ? 'border-color:#2563eb;background:#eff6ff' : ''}"
                   data-action="toggle-loadout-move" data-player="${idx}" data-move="${m.id}">
                   <div class="move-card-head">
-                    <span class="move-title">${selected ? '✅ ' : '⬜ '}${m.name}</span>
+                    <span class="move-title-wrap">
+                      ${VFX ? VFX.renderMoveGif(m) : ''}
+                      <span class="move-title">${selected ? '✅ ' : '⬜ '}${m.name}</span>
+                    </span>
                     ${renderTypeTag(m.type)}
                   </div>
                   <div class="move-tier-row">
@@ -574,7 +577,10 @@
               <button class="move-card ${onCooldown ? 'cooldown' : ''}"
                 data-action="select-move" data-move="${m.id}" ${onCooldown ? 'disabled' : ''}>
                 <div class="move-card-head">
-                  <span class="move-title">${m.name}</span>
+                  <span class="move-title-wrap">
+                    ${VFX ? VFX.renderMoveGif(m) : ''}
+                    <span class="move-title">${m.name}</span>
+                  </span>
                   ${renderTypeTag(m.type)}
                 </div>
                 <div class="move-tier-row">
@@ -626,8 +632,9 @@
             <button class="nav-btn" data-action="cancel-action">← 重選招式</button>
           </div>
 
-          <h2 style="margin:4px 0 10px;font-size:1.4rem">
-            ⚡ 準備發動【${move.name}】— ${exercise.name}
+          <h2 class="action-modal-title">
+            ${VFX ? VFX.renderMoveGif(move, 'lg') : '⚡'}
+            <span>準備發動【${move.name}】— ${exercise.name}</span>
           </h2>
 
           <div class="kid-cue-box">「${exercise.cue}」</div>
