@@ -209,15 +209,38 @@ window.PLAKORO_DATA.EXERCISES = [
   { id: 'L4-30', difficulty: 'L4', intensity: 3, domain: 'agility', posture: '轉換', type: 'repeat', name: '俯臥快起衝刺（趴地→快速站起跳）', baseNum: 3, bonusNum: 5, unit: '次', baseText: '3 次', bonusText: '流暢完成 5 次（站起拍頭頂一下）', cue: '趴在軟墊上，聽到口令馬上爬起來衝天跳！', poseKey: 'prone_burpee' }
 ];
 
-// 標準化兒科物理治療動作插畫對應表（1:1 靜態/動態 或 16:9 兩格轉換，存於 assets/exercises/）
-window.PLAKORO_DATA.EXERCISE_ART_MAP = {
-  'L2-03': { url: 'assets/exercises/L2-03.jpg?v=48', layout: 'square' },
-  'L2-09': { url: 'assets/exercises/L2-09.jpg?v=48', layout: 'square' },
-  'L2-10': { url: 'assets/exercises/L2-10.jpg?v=48', layout: 'wide' }
+// 標準化兒科物理治療動作插畫清單（支援 👦 男孩 / 👧 女孩雙套切換，存於 assets/exercises/boy/ 與 girl/）
+window.PLAKORO_DATA.EXERCISE_ART_VERSION = '49';
+window.PLAKORO_DATA.EXERCISE_ART_MANIFEST = {
+  'L2-01': { boy: true,  girl: true,  layout: 'square' },
+  'L2-02': { boy: true,  girl: true,  layout: 'square' },
+  'L2-03': { boy: true,  girl: true,  layout: 'square' },
+  'L2-04': { boy: true,  girl: true,  layout: 'square' },
+  'L2-06': { boy: false, girl: true,  layout: 'square' },
+  'L2-08': { boy: false, girl: true,  layout: 'wide' },
+  'L2-09': { boy: true,  girl: false, layout: 'square' }
 };
 
-window.PLAKORO_DATA.getExerciseArt = function (exerciseId) {
-  return (window.PLAKORO_DATA.EXERCISE_ART_MAP && window.PLAKORO_DATA.EXERCISE_ART_MAP[exerciseId]) || null;
+window.PLAKORO_DATA.getExerciseArt = function (exerciseId, preferredGender) {
+  const manifest = window.PLAKORO_DATA.EXERCISE_ART_MANIFEST || {};
+  const entry = manifest[exerciseId];
+  if (!entry) return null;
+  const pref = preferredGender === 'girl' ? 'girl' : 'boy';
+  const alt = pref === 'girl' ? 'boy' : 'girl';
+  const chosen = entry[pref] ? pref : (entry[alt] ? alt : null);
+  if (!chosen) return null;
+  const v = window.PLAKORO_DATA.EXERCISE_ART_VERSION || '49';
+  return {
+    url: `assets/exercises/${chosen}/${exerciseId}.jpg?v=${v}`,
+    layout: entry.layout || 'square',
+    gender: chosen
+  };
+};
+
+window.PLAKORO_DATA.getArtCoverageCount = function (preferredGender) {
+  const manifest = window.PLAKORO_DATA.EXERCISE_ART_MANIFEST || {};
+  const pref = preferredGender === 'girl' ? 'girl' : 'boy';
+  return Object.values(manifest).filter((e) => e && e[pref]).length;
 };
 
 // 依招式分階（tier 1/2/3）建立顯示標籤與建議劑量（動作本身已依招式強度精準抽取對應 intensity 1/2/3！）
@@ -227,7 +250,8 @@ window.PLAKORO_DATA.getScaledExercise = function (exercise, moveTier) {
   const tierBadge = tier === 3
     ? `⭐⭐⭐ 大招・${intObj.label}`
     : (tier === 2 ? `⭐⭐ 中招・${intObj.label}` : `⭐ 輕招・${intObj.label}`);
-  const art = window.PLAKORO_DATA.getExerciseArt(exercise.id);
+  const gender = (typeof window !== 'undefined' && window.PLAKORO_DEMO_GENDER) || 'boy';
+  const art = window.PLAKORO_DATA.getExerciseArt(exercise.id, gender);
 
   return {
     ...exercise,

@@ -391,10 +391,11 @@ window.PLAKORO_STICK = (function () {
     `;
   }
 
-  // 統一渲染介面（三層自動接軌）：診所自訂上傳照（IndexedDB）→ 標準化兒科PT插畫 → 可愛火柴人 2 格動態
+  // 統一渲染介面（三層自動接軌）：診所自訂上傳照（IndexedDB）→ 標準化兒科PT插畫（男/女）→ 可愛火柴人 2 格動態
   function renderExerciseVisual(exercise, opts) {
     const compact = opts && opts.compact;
     const forceStick = opts && opts.forceStick;
+    const gender = (opts && opts.gender) || (typeof window !== 'undefined' && window.PLAKORO_DEMO_GENDER) || 'boy';
     const customPhoto = !forceStick && window.PLAKORO_STORAGE ? window.PLAKORO_STORAGE.getPhotoSync(exercise.id) : null;
     if (customPhoto) {
       return `
@@ -405,14 +406,15 @@ window.PLAKORO_STICK = (function () {
       `;
     }
     const art = !forceStick && window.PLAKORO_DATA && window.PLAKORO_DATA.getExerciseArt
-      ? window.PLAKORO_DATA.getExerciseArt(exercise.id)
+      ? window.PLAKORO_DATA.getExerciseArt(exercise.id, gender)
       : null;
     if (art && art.url) {
       const wideCls = art.layout === 'wide' ? 'is-wide' : '';
+      const badgeLabel = art.gender === 'girl' ? '👧 女孩示範' : '👦 男孩示範';
       return `
         <div class="exercise-art-wrap ${compact ? 'compact' : ''} ${wideCls}">
           <img src="${art.url}" alt="${exercise.name}" class="exercise-art-img" loading="lazy"/>
-          <span class="photo-tag art-badge">🎨 標準示範圖</span>
+          <span class="photo-tag art-badge">${badgeLabel}</span>
         </div>
       `;
     }

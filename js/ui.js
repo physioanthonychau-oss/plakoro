@@ -7,8 +7,16 @@
   const STORAGE = window.PLAKORO_STORAGE;
   const AUDIO = window.PLAKORO_AUDIO;
 
+  let savedGender = 'boy';
+  try {
+    const g = localStorage.getItem('plakoro_demo_gender');
+    if (g === 'girl' || g === 'boy') savedGender = g;
+  } catch (_) {}
+  window.PLAKORO_DEMO_GENDER = savedGender;
+
   const app = {
     screen: 'setup', // 'setup' | 'battle' | 'summary' | 'database'
+    demoGender: savedGender, // 'boy' | 'girl'
     setup: {
       mode: '1p', // '1p' | '2p'
       ruleMode: 'hp', // 'hp' | 'rounds'
@@ -277,12 +285,19 @@
                 <button class="pill-btn ${!s.defenseEnabled ? 'active' : ''}" data-action="set-defense" data-val="0">⚡ 關閉防禦機制</button>
               </div>
             </div>
+            <div class="rule-row">
+              <span class="rule-label">6. 大肌肉動作示範角色（標準插畫支援男／女切換）</span>
+              <div class="pill-group">
+                <button class="pill-btn ${app.demoGender === 'boy' ? 'active' : ''}" data-action="set-demo-gender" data-val="boy">👦 男孩示範</button>
+                <button class="pill-btn ${app.demoGender === 'girl' ? 'active' : ''}" data-action="set-demo-gender" data-val="girl">👧 女孩示範</button>
+              </div>
+            </div>
           </div>
         </div>
 
         ${s.mode === '2p' ? `
           <div class="rule-row" style="margin-bottom:0;padding-top:8px;border-top:2px dashed #e2e8f0">
-            <span class="rule-label">6. 先攻設定（2P 模式・無首回合削弱）</span>
+            <span class="rule-label">7. 先攻設定（2P 模式・無首回合削弱）</span>
             <div class="pill-group">
               <button class="pill-btn ${s.firstTurn === 0 ? 'active' : ''}" data-action="set-first" data-val="0">P1 先攻</button>
               <button class="pill-btn ${s.firstTurn === 1 ? 'active' : ''}" data-action="set-first" data-val="1">P2 先攻</button>
@@ -615,7 +630,7 @@
     const active = battle.players[battle.activePlayerIndex];
     const { move, exercise } = battle.pendingAction;
     const hasCustomPhoto = !!STORAGE.getPhotoSync(exercise.id);
-    const hasStdArt = !!(DATA.getExerciseArt && DATA.getExerciseArt(exercise.id));
+    const hasStdArt = !!(DATA.getExerciseArt && DATA.getExerciseArt(exercise.id, app.demoGender));
     const postureObj = DATA.POSTURES[exercise.posture];
     const domainObj = DATA.DOMAINS[exercise.domain];
     const ui = app.actionUi;
@@ -642,11 +657,18 @@
 
           <div class="action-split">
             <div>
-              ${STICK.renderExerciseVisual(exercise, { forceStick: ui.forceStick })}
+              ${STICK.renderExerciseVisual(exercise, { forceStick: ui.forceStick, gender: app.demoGender })}
               ${(hasCustomPhoto || hasStdArt) ? `
-                <button class="nav-btn" style="width:100%;margin-top:8px" data-action="toggle-force-stick">
-                  ${ui.forceStick ? (hasCustomPhoto ? '📷 切回診所示範照片' : '🎨 切回標準示範插畫') : '🏃 預覽可愛火柴人'}
-                </button>
+                <div style="display:flex;gap:6px;margin-top:8px">
+                  ${hasStdArt && !hasCustomPhoto && !ui.forceStick ? `
+                    <button class="nav-btn" style="flex:1" data-action="set-demo-gender" data-val="${app.demoGender === 'boy' ? 'girl' : 'boy'}">
+                      ${app.demoGender === 'boy' ? '👧 換女孩示範' : '👦 換男孩示範'}
+                    </button>
+                  ` : ''}
+                  <button class="nav-btn" style="flex:1" data-action="toggle-force-stick">
+                    ${ui.forceStick ? (hasCustomPhoto ? '📷 切回診所照片' : '🎨 切回標準插畫') : '🏃 火柴人'}
+                  </button>
+                </div>
               ` : ''}
             </div>
 
@@ -758,11 +780,18 @@
 
           <div class="action-split">
             <div>
-              ${STICK.renderExerciseVisual(ex, { forceStick: ui.forceStick })}
-              ${(STORAGE.getPhotoSync(ex.id) || (DATA.getExerciseArt && DATA.getExerciseArt(ex.id))) ? `
-                <button class="nav-btn" style="width:100%;margin-top:8px" data-action="toggle-force-stick">
-                  ${ui.forceStick ? (STORAGE.getPhotoSync(ex.id) ? '📷 切回診所示範照片' : '🎨 切回標準示範插畫') : '🏃 預覽可愛火柴人'}
-                </button>
+              ${STICK.renderExerciseVisual(ex, { forceStick: ui.forceStick, gender: app.demoGender })}
+              ${(STORAGE.getPhotoSync(ex.id) || (DATA.getExerciseArt && DATA.getExerciseArt(ex.id, app.demoGender))) ? `
+                <div style="display:flex;gap:6px;margin-top:8px">
+                  ${(DATA.getExerciseArt && DATA.getExerciseArt(ex.id, app.demoGender)) && !STORAGE.getPhotoSync(ex.id) && !ui.forceStick ? `
+                    <button class="nav-btn" style="flex:1" data-action="set-demo-gender" data-val="${app.demoGender === 'boy' ? 'girl' : 'boy'}">
+                      ${app.demoGender === 'boy' ? '👧 換女孩示範' : '👦 換男孩示範'}
+                    </button>
+                  ` : ''}
+                  <button class="nav-btn" style="flex:1" data-action="toggle-force-stick">
+                    ${ui.forceStick ? (STORAGE.getPhotoSync(ex.id) ? '📷 切回診所照片' : '🎨 切回標準插畫') : '🏃 火柴人'}
+                  </button>
+                </div>
               ` : ''}
             </div>
             <div>
@@ -946,7 +975,12 @@
             </button>
           `).join('')}
         </div>
-        <div style="font-size:0.86rem;font-weight:800;color:#2563eb">目前顯示：${filtered.length} 項動作（🎨 已套用標準插畫：${Object.keys(DATA.EXERCISE_ART_MAP || {}).length} 項）</div>
+        <div class="filter-bar" style="align-items:center">
+          <span style="font-size:0.84rem;font-weight:900;color:#334155">示範角色：</span>
+          <button class="pill-btn ${app.demoGender === 'boy' ? 'active' : ''}" data-action="set-demo-gender" data-val="boy">👦 男孩示範 (${DATA.getArtCoverageCount('boy')})</button>
+          <button class="pill-btn ${app.demoGender === 'girl' ? 'active' : ''}" data-action="set-demo-gender" data-val="girl">👧 女孩示範 (${DATA.getArtCoverageCount('girl')})</button>
+        </div>
+        <div style="font-size:0.86rem;font-weight:800;color:#2563eb">目前顯示：${filtered.length} 項動作（🎨 ${app.demoGender === 'boy' ? '男孩' : '女孩'}標準插畫：${DATA.getArtCoverageCount(app.demoGender)} / 120 項）</div>
       </div>
 
       <div class="db-grid">
@@ -1092,6 +1126,14 @@
     if (!btn) return;
     const action = btn.dataset.action;
 
+    if (action === 'set-demo-gender') {
+      AUDIO.click();
+      app.demoGender = btn.dataset.val === 'girl' ? 'girl' : 'boy';
+      window.PLAKORO_DEMO_GENDER = app.demoGender;
+      try { localStorage.setItem('plakoro_demo_gender', app.demoGender); } catch (_) {}
+      render();
+      return;
+    }
     if (action === 'toggle-mute') {
       const nowMuted = AUDIO.toggleMute();
       if (!nowMuted && app.screen === 'battle') {
