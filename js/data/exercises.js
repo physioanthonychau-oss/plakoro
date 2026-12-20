@@ -210,15 +210,38 @@ window.PLAKORO_DATA.EXERCISES = [
 ];
 
 // 標準化兒科物理治療動作插畫清單（支援 👦 男孩 / 👧 女孩雙套切換，存於 assets/exercises/boy/ 與 girl/）
-window.PLAKORO_DATA.EXERCISE_ART_VERSION = '49';
+window.PLAKORO_DATA.EXERCISE_ART_VERSION = '50';
 window.PLAKORO_DATA.EXERCISE_ART_MANIFEST = {
-  'L2-01': { boy: true,  girl: true,  layout: 'square' },
-  'L2-02': { boy: true,  girl: true,  layout: 'square' },
-  'L2-03': { boy: true,  girl: true,  layout: 'square' },
-  'L2-04': { boy: true,  girl: true,  layout: 'square' },
-  'L2-06': { boy: false, girl: true,  layout: 'square' },
-  'L2-08': { boy: false, girl: true,  layout: 'wide' },
-  'L2-09': { boy: true,  girl: false, layout: 'square' }
+  'L2-01': { boy: true , girl: true , layout: 'square' },
+  'L2-02': { boy: true , girl: true , layout: 'square' },
+  'L2-03': { boy: true , girl: true , layout: 'square' },
+  'L2-04': { boy: true , girl: true , layout: 'square' },
+  'L2-05': { boy: true , girl: true , layout: 'square' },
+  'L2-06': { boy: true , girl: true , layout: 'square' },
+  'L2-07': { boy: true , girl: true , layout: 'square' },
+  'L2-08': { boy: true , girl: true , layout: 'wide' },
+  'L2-09': { boy: true , girl: true , layout: 'square' },
+  'L2-10': { boy: true , girl: true , layout: 'wide' },
+  'L2-11': { boy: true , girl: true , layout: 'wide' },
+  'L2-12': { boy: true , girl: true , layout: 'square' },
+  'L2-13': { boy: true , girl: true , layout: 'square' },
+  'L2-14': { boy: true , girl: true , layout: 'square' },
+  'L2-15': { boy: true , girl: true , layout: 'square' },
+  'L2-16': { boy: true , girl: true , layout: 'square' },
+  'L2-17': { boy: true , girl: true , layout: 'wide' },
+  'L2-18': { boy: true , girl: true , layout: 'square' },
+  'L2-19': { boy: true , girl: true , layout: 'wide' },
+  'L2-20': { boy: true , girl: true , layout: 'square' },
+  'L2-21': { boy: true , girl: true , layout: 'square' },
+  'L2-22': { boy: true , girl: true , layout: 'square' },
+  'L2-23': { boy: true , girl: true , layout: 'square' },
+  'L2-24': { boy: true , girl: true , layout: 'square' },
+  'L2-25': { boy: true , girl: true , layout: 'square' },
+  'L2-26': { boy: true , girl: true , layout: 'square' },
+  'L2-27': { boy: true , girl: true , layout: 'square' },
+  'L2-28': { boy: true , girl: true , layout: 'wide' },
+  'L2-29': { boy: true , girl: true , layout: 'square' },
+  'L2-30': { boy: true , girl: true , layout: 'wide' }
 };
 
 window.PLAKORO_DATA.getExerciseArt = function (exerciseId, preferredGender) {
