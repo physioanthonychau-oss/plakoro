@@ -391,7 +391,7 @@ window.PLAKORO_STICK = (function () {
     `;
   }
 
-  // 統一渲染介面：優先顯示治療師自訂上傳照片（可選 forceStick 看預設火柴人）
+  // 統一渲染介面（三層自動接軌）：診所自訂上傳照（IndexedDB）→ 標準化兒科PT插畫 → 可愛火柴人 2 格動態
   function renderExerciseVisual(exercise, opts) {
     const compact = opts && opts.compact;
     const forceStick = opts && opts.forceStick;
@@ -401,6 +401,18 @@ window.PLAKORO_STICK = (function () {
         <div class="custom-photo-wrap ${compact ? 'compact' : ''}">
           <img src="${customPhoto}" alt="${exercise.name}" class="custom-photo-img"/>
           <span class="photo-tag">📷 診所示範照</span>
+        </div>
+      `;
+    }
+    const art = !forceStick && window.PLAKORO_DATA && window.PLAKORO_DATA.getExerciseArt
+      ? window.PLAKORO_DATA.getExerciseArt(exercise.id)
+      : null;
+    if (art && art.url) {
+      const wideCls = art.layout === 'wide' ? 'is-wide' : '';
+      return `
+        <div class="exercise-art-wrap ${compact ? 'compact' : ''} ${wideCls}">
+          <img src="${art.url}" alt="${exercise.name}" class="exercise-art-img" loading="lazy"/>
+          <span class="photo-tag art-badge">🎨 標準示範圖</span>
         </div>
       `;
     }

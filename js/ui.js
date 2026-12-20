@@ -615,6 +615,7 @@
     const active = battle.players[battle.activePlayerIndex];
     const { move, exercise } = battle.pendingAction;
     const hasCustomPhoto = !!STORAGE.getPhotoSync(exercise.id);
+    const hasStdArt = !!(DATA.getExerciseArt && DATA.getExerciseArt(exercise.id));
     const postureObj = DATA.POSTURES[exercise.posture];
     const domainObj = DATA.DOMAINS[exercise.domain];
     const ui = app.actionUi;
@@ -642,9 +643,9 @@
           <div class="action-split">
             <div>
               ${STICK.renderExerciseVisual(exercise, { forceStick: ui.forceStick })}
-              ${hasCustomPhoto ? `
+              ${(hasCustomPhoto || hasStdArt) ? `
                 <button class="nav-btn" style="width:100%;margin-top:8px" data-action="toggle-force-stick">
-                  ${ui.forceStick ? '📷 切回診所示範照片' : '🏃 預覽可愛火柴人'}
+                  ${ui.forceStick ? (hasCustomPhoto ? '📷 切回診所示範照片' : '🎨 切回標準示範插畫') : '🏃 預覽可愛火柴人'}
                 </button>
               ` : ''}
             </div>
@@ -756,7 +757,14 @@
           <div class="kid-cue-box">「${ex.cue}」</div>
 
           <div class="action-split">
-            <div>${STICK.renderExerciseVisual(ex)}</div>
+            <div>
+              ${STICK.renderExerciseVisual(ex, { forceStick: ui.forceStick })}
+              ${(STORAGE.getPhotoSync(ex.id) || (DATA.getExerciseArt && DATA.getExerciseArt(ex.id))) ? `
+                <button class="nav-btn" style="width:100%;margin-top:8px" data-action="toggle-force-stick">
+                  ${ui.forceStick ? (STORAGE.getPhotoSync(ex.id) ? '📷 切回診所示範照片' : '🎨 切回標準示範插畫') : '🏃 預覽可愛火柴人'}
+                </button>
+              ` : ''}
+            </div>
             <div>
               <div class="goal-card">
                 <div class="goal-title">🛡️ 防禦姿勢目標</div>
@@ -938,7 +946,7 @@
             </button>
           `).join('')}
         </div>
-        <div style="font-size:0.86rem;font-weight:800;color:#2563eb">目前顯示：${filtered.length} 項動作</div>
+        <div style="font-size:0.86rem;font-weight:800;color:#2563eb">目前顯示：${filtered.length} 項動作（🎨 已套用標準插畫：${Object.keys(DATA.EXERCISE_ART_MAP || {}).length} 項）</div>
       </div>
 
       <div class="db-grid">

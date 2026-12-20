@@ -1161,9 +1161,10 @@ button:disabled {
   border: 2px solid #e2e8f0;
 }
 .move-exercise-preview .stick-svg,
-.move-exercise-preview .custom-photo-wrap {
-  width: 68px;
-  height: 62px;
+.move-exercise-preview .custom-photo-wrap,
+.move-exercise-preview .exercise-art-wrap {
+  width: 74px;
+  height: 66px;
   flex-shrink: 0;
 }
 .move-ex-meta {
@@ -1236,7 +1237,39 @@ button:disabled {
   padding: 2px 8px;
   border-radius: 99px;
 }
-.custom-photo-wrap.compact .photo-tag { display: none; }
+.custom-photo-wrap.compact .photo-tag,
+.exercise-art-wrap.compact .photo-tag { display: none; }
+
+/* 標準化兒科 PT 示範插畫框（純白底、支援 1:1 單格與 16:9 兩格轉換） */
+.exercise-art-wrap {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2.5px solid #bae6fd;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.exercise-art-wrap.compact {
+  border-radius: 12px;
+  border-width: 2px;
+  padding: 2px;
+}
+.exercise-art-img {
+  width: 100%;
+  height: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  display: block;
+}
+.exercise-art-wrap.is-wide .exercise-art-img {
+  max-height: 220px;
+}
+.photo-tag.art-badge {
+  background: rgba(2, 132, 199, 0.84);
+}
 
 /* 彈窗 Modal（動作執行 / 防禦姿勢 / 自訂招式） */
 .modal-backdrop {
@@ -1432,7 +1465,8 @@ button:disabled {
   overflow: hidden;
 }
 .db-visual .stick-svg { max-height: 155px; width: auto; }
-.db-visual .custom-photo-wrap { width: 100%; height: 155px; }
+.db-visual .custom-photo-wrap,
+.db-visual .exercise-art-wrap { width: 100%; height: 155px; }
 .upload-row {
   display: flex;
   gap: 8px;

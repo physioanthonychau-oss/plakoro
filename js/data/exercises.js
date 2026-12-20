@@ -209,6 +209,17 @@ window.PLAKORO_DATA.EXERCISES = [
   { id: 'L4-30', difficulty: 'L4', intensity: 3, domain: 'agility', posture: '轉換', type: 'repeat', name: '俯臥快起衝刺（趴地→快速站起跳）', baseNum: 3, bonusNum: 5, unit: '次', baseText: '3 次', bonusText: '流暢完成 5 次（站起拍頭頂一下）', cue: '趴在軟墊上，聽到口令馬上爬起來衝天跳！', poseKey: 'prone_burpee' }
 ];
 
+// 標準化兒科物理治療動作插畫對應表（1:1 靜態/動態 或 16:9 兩格轉換，存於 assets/exercises/）
+window.PLAKORO_DATA.EXERCISE_ART_MAP = {
+  'L2-03': { url: 'assets/exercises/L2-03.jpg?v=48', layout: 'square' },
+  'L2-09': { url: 'assets/exercises/L2-09.jpg?v=48', layout: 'square' },
+  'L2-10': { url: 'assets/exercises/L2-10.jpg?v=48', layout: 'wide' }
+};
+
+window.PLAKORO_DATA.getExerciseArt = function (exerciseId) {
+  return (window.PLAKORO_DATA.EXERCISE_ART_MAP && window.PLAKORO_DATA.EXERCISE_ART_MAP[exerciseId]) || null;
+};
+
 // 依招式分階（tier 1/2/3）建立顯示標籤與建議劑量（動作本身已依招式強度精準抽取對應 intensity 1/2/3！）
 window.PLAKORO_DATA.getScaledExercise = function (exercise, moveTier) {
   const tier = moveTier || exercise.intensity || 1;
@@ -216,9 +227,12 @@ window.PLAKORO_DATA.getScaledExercise = function (exercise, moveTier) {
   const tierBadge = tier === 3
     ? `⭐⭐⭐ 大招・${intObj.label}`
     : (tier === 2 ? `⭐⭐ 中招・${intObj.label}` : `⭐ 輕招・${intObj.label}`);
+  const art = window.PLAKORO_DATA.getExerciseArt(exercise.id);
 
   return {
     ...exercise,
+    imageUrl: art ? art.url : null,
+    artLayout: art ? art.layout : null,
     scaledBase: exercise.baseNum,
     scaledBonus: exercise.bonusNum,
     baseDisplay: exercise.baseText,
