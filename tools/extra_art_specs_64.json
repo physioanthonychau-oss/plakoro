@@ -1,0 +1,454 @@
+[
+  {
+    "id": "CO1-01", "kind": "coop", "difficulty": "L1", "layout": "square", "footwear": "socks",
+    "camera": "3/4 side view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "BOTH the Boy (sky-blue tee, bright-orange shorts, white crew socks ONLY) and the Girl (coral-pink tee, vibrant teal shorts, compact low pigtails with teal elastics, white crew socks ONLY) sitting face-to-face on the mat in long-sitting with legs slightly straddled, feet touching gently, holding both hands together and leaning back and forth happily like rowing a boat together.",
+    "cues": "Add a crisp black horizontal bidirectional curved arrow (↔) above their joined hands showing smooth forward-and-back rocking rhythm."
+  },
+  {
+    "id": "CO1-02", "kind": "coop", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "subtle light-gray ground shadow oval beneath each jumping child on pure white background",
+    "pose_desc": "BOTH the Boy (sky-blue tee, bright-orange shorts, white velcro sneakers) on the left and the Girl (coral-pink tee, teal shorts, low pigtails, white velcro sneakers) on the right facing each other mid-jump, both feet clearly lifted off the ground, reaching their arms high overhead to clap both palms together in a joyful mid-air high-five.",
+    "cues": "Add small crisp black upward jump arrows (↑) below their sneakers and a tiny clean black starburst right above their clapping hands."
+  },
+  {
+    "id": "CO1-03", "kind": "coop", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "front view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "BOTH the Boy (left) and the Girl (right) standing side-by-side holding inner hands raised high overhead together while gently rising onto tiptoes, outer arms raised gently outward like a tall steady tree arch, smiling cheerfully.",
+    "cues": "Add two small crisp black upward arrows (↑) near their raised heels and subtle balance lines near their raised hands."
+  },
+  {
+    "id": "CO1-04", "kind": "coop", "difficulty": "L1", "layout": "square", "footwear": "socks",
+    "camera": "elevated 30-degree 3/4 side view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "BOTH the Boy (left) and the Girl (right) sitting face-to-face in straddle-sitting on the mat (white crew socks ONLY, no shoes). The Boy uses both hands to roll a single bright pastel-orange soft rubber playground ball along the mat directly toward the Girl, while the Girl leans slightly forward with both hands open ready to catch it.",
+    "cues": "Add a crisp black horizontal arrow (→) right above the rolling orange ball pointing from the Boy toward the Girl."
+  },
+  {
+    "id": "CO2-01", "kind": "coop", "difficulty": "L2", "layout": "wide", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "subtle light-gray ground shadows on continuous pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left Start ➡ Right End, bold black transition arrow between panels). LEFT PANEL: The Boy (left) and Girl (right) facing each other in matching deep toddler squats with knees bent and hands near knees. RIGHT PANEL: Both children standing tall upright facing each other, happily clapping both hands together at chest/shoulder height in a synchronized double high-five.",
+    "cues": "Bold solid black arrow (➡) between left and right panels, plus tiny curved motion ticks around their clapping palms in the right panel."
+  },
+  {
+    "id": "CO2-02", "kind": "coop", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "front view",
+    "surface": "subtle light-gray floor shadow beneath standing feet on pure white background",
+    "pose_desc": "BOTH the Boy (left) and the Girl (right) standing side-by-side holding inner hands at waist height for steady peer support, each balancing smoothly on their inner leg while lifting their outer knee bent ~90 degrees like mirror flamingos, outer arm stretched out horizontally for balance, joyful focused smiles.",
+    "cues": "Add a small crisp black upward curved arrow near each lifted foot to cue lifting one leg."
+  },
+  {
+    "id": "CO2-03", "kind": "coop", "difficulty": "L2", "layout": "square", "footwear": "socks",
+    "camera": "elevated 35-degree 3/4 oblique view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "BOTH the Boy and the Girl lying prone side-by-side on the mat facing forward (white crew socks ONLY, no shoes), both lifting their chests, arms stretched forward like flying superheroes, and legs slightly raised off the mat in synchronized teamwork, cheerful superhero smiles.",
+    "cues": "Add small crisp black upward arrows (↑) beneath their lifted arms and chests."
+  },
+  {
+    "id": "CO2-04", "kind": "coop", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 front-side view",
+    "surface": "subtle light-gray ground shadows on pure white background",
+    "pose_desc": "BOTH the Boy (left) and the Girl (right) standing slightly angled side-by-side with feet planted wide; the Boy twists his trunk toward the Girl holding a single small bright-red fabric square beanbag with both hands to pass it smoothly into the Girl's waiting open hands.",
+    "cues": "Add a crisp curved black transfer arrow (↷) above the red beanbag showing passing from Boy to Girl."
+  },
+  {
+    "id": "CO3-01", "kind": "coop", "difficulty": "L3", "layout": "wide", "footwear": "socks",
+    "camera": "90-degree side profile",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left Start ➡ Right End, bold black transition arrow between panels). Both wearing white crew socks ONLY. LEFT PANEL: Boy and Girl sitting back-to-back on the mat with elbows linked, knees bent and feet planted close to hips. RIGHT PANEL: Pushing steadily against each other's backs with linked arms, both children standing upright together back-to-back with triumphant smiles.",
+    "cues": "Bold solid black transition arrow (➡) between left and right panels and small upward arrows (↑) beside them on the right."
+  },
+  {
+    "id": "CO3-02", "kind": "coop", "difficulty": "L3", "layout": "square", "footwear": "socks",
+    "camera": "elevated 30-degree side view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "BOTH the Boy (left) and the Girl (right) in stable 4-point hands-and-knees quadruped posture facing each other on the mat (white crew socks ONLY, no shoes); each lifts one hand forward off the mat to meet and clap palms together cleanly in the middle while keeping backs flat and hips level.",
+    "cues": "Add tiny crisp black starburst ticks right above their clapping hands."
+  },
+  {
+    "id": "CO3-03", "kind": "coop", "difficulty": "L3", "layout": "square", "footwear": "socks",
+    "camera": "3/4 side view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "BOTH children on the mat wearing white crew socks ONLY: the Girl forms a high steady inverted-V bear-walk tunnel arch (hands and feet planted wide, hips lifted high), while the Boy happily crawls on hands and knees right underneath her tunnel arch like a little train going through a bridge.",
+    "cues": "Add a crisp black horizontal forward arrow (→) in front of the crawling Boy showing crawling direction through the tunnel."
+  },
+  {
+    "id": "CO3-04", "kind": "coop", "difficulty": "L3", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "BOTH the Boy (left) and the Girl (right) standing facing each other a few steps apart in athletic ready stances; the Boy is bounce-passing a single bright pastel-orange soft rubber ball toward the floor midpoint so it bounces up cleanly toward the Girl's ready catching hands.",
+    "cues": "Add a crisp V-shaped black bounce trajectory arrow from the Boy's hands to the floor midpoint and up to the Girl's hands."
+  },
+  {
+    "id": "CO4-01", "kind": "coop", "difficulty": "L4", "layout": "square", "footwear": "socks",
+    "camera": "elevated 30-degree side view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "BOTH the Boy (left) and the Girl (right) holding straight-arm full plank positions facing each other on the mat (bodies straight from head to heels, white crew socks ONLY), each lifting their right hand forward to clap palms cleanly in the center with focused happy expressions.",
+    "cues": "Add tiny crisp black starburst ticks around their clapping palms."
+  },
+  {
+    "id": "CO4-02", "kind": "coop", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "front view",
+    "surface": "subtle light-gray ground shadows on pure white background",
+    "pose_desc": "BOTH the Boy (left) and the Girl (right) standing side-by-side holding inner hands firmly and leaning slightly outward in mirror symmetry while each balances on one leg with their outer leg lifted straight out to the side and outer arm raised high like twin stars.",
+    "cues": "Add subtle crisp black balance arc cues near their raised outer legs."
+  },
+  {
+    "id": "CO4-03", "kind": "coop", "difficulty": "L4", "layout": "wide", "footwear": "sneakers",
+    "camera": "front view",
+    "surface": "subtle light-gray ground shadows on continuous pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left ➡ Right, bold black arrow between panels). LEFT PANEL: Boy and Girl standing side-by-side with feet together and arms down at sides. RIGHT PANEL: Both children jumping simultaneously in sync into wide star jumping-jack poses with legs jumped apart and arms clapping overhead.",
+    "cues": "Bold solid black arrow (➡) between panels plus small upward jump arrows (↑) under sneakers on the right."
+  },
+  {
+    "id": "CO4-04", "kind": "coop", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "subtle light-gray ground shadows on pure white background",
+    "pose_desc": "BOTH the Boy (left) and the Girl (right) standing side-by-side holding hands continuously without letting go; a single bright pink plastic hula hoop hangs over their joined arms as the Girl bends and steps carefully through the hula hoop to pass it along to the Boy.",
+    "cues": "Add a crisp curved black arrow (→) above the pink hula hoop showing it moving smoothly across their joined arms."
+  },
+
+  {
+    "id": "EQ1-01", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "socks",
+    "camera": "3/4 side view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "Child sitting on the mat in straddle long-sitting leaning slightly forward, using both hands to roll a single bright pastel-orange soft rubber ball straight forward along the mat.",
+    "cues": "Crisp black forward arrow (→) above the orange ball."
+  },
+  {
+    "id": "EQ1-02", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "front view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing tall and still with feet hip-width apart and arms outstretched horizontally for balance, balancing a single small bright-red fabric square beanbag flat on top of their head with a proud smile.",
+    "cues": "Two tiny crisp black horizontal balance lines near the outstretched hands."
+  },
+  {
+    "id": "EQ1-03", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child lifting one knee high to step cleanly inside a single bright pink hula hoop resting flat on the floor, arms slightly out for balance.",
+    "cues": "Single crisp curved black stepping arrow (↷) arching from outside into the center of the pink hula hoop."
+  },
+  {
+    "id": "EQ1-04", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child walking forward and reaching one hand down slightly to tap the top of a single bright orange plastic sports cone standing upright on the floor in front of them.",
+    "cues": "Crisp black forward path arrow (→) on the floor toward the orange cone and tiny tap ticks above the cone."
+  },
+  {
+    "id": "EQ1-05", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing steady and using both hands in an underhand toss to throw a single small bright-red square beanbag forward toward a bright pink hula hoop lying flat on the floor a short distance ahead.",
+    "cues": "Crisp curved black arc trajectory arrow (↷) from the red beanbag into the pink hoop."
+  },
+  {
+    "id": "EQ1-06", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "elevated 3/4 front-side view",
+    "surface": "single straight bright-yellow floor tape line on pure white background",
+    "pose_desc": "Child walking forward carefully with feet placed directly along a single straight bright-yellow balance tape line on the floor, both arms held out sideways like airplane wings for balance.",
+    "cues": "Sequential small crisp black forward arrows (→ →) alongside the yellow floor line."
+  },
+  {
+    "id": "EQ1-07", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "90-degree side profile",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing upright facing a single low pastel-purple sturdy clinic step stool (~12cm tall), lifting one foot cleanly to tap the top surface of the low stool while standing steadily on the other leg, arms slightly out.",
+    "cues": "Small crisp black up-and-down arrow (↕) beside the tapping foot."
+  },
+  {
+    "id": "EQ1-08", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "socks",
+    "camera": "3/4 front view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "Child in tall high-kneeling posture (hips lifted completely off heels, trunk upright, white crew socks ONLY) holding a single bright pastel-orange soft rubber ball high overhead with both hands.",
+    "cues": "Two tiny crisp black upward arrows (↑) beside the lifted ball."
+  },
+  {
+    "id": "EQ1-09", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child performing a joyful two-footed forward bunny jump through the air, both feet together and lifted off the ground jumping into a single bright pink hula hoop lying flat on the floor ahead.",
+    "cues": "Crisp curved black jump arc arrow (↷) arching into the pink hula hoop."
+  },
+  {
+    "id": "EQ1-10", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child balancing on the left foot and swinging the right leg forward to kick a single bright pastel-orange soft rubber ball resting on the floor in front of them, arms out for balance.",
+    "cues": "Crisp curved black kick arrow (↷) beside the swinging foot and forward motion arrow (→) in front of the ball."
+  },
+  {
+    "id": "EQ1-11", "kind": "equip", "difficulty": "L1", "layout": "wide", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray ground shadows on continuous pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left ➡ Right, bold black arrow between panels). LEFT PANEL: Child sitting upright on a single low pastel-purple clinic step stool with feet planted flat on the floor and arms forward. RIGHT PANEL: Child standing completely tall in front of the same low stool with arms raised cheerfully.",
+    "cues": "Bold solid black transition arrow (➡) between left and right panels."
+  },
+  {
+    "id": "EQ1-12", "kind": "equip", "difficulty": "L1", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "single straight bright-yellow floor tape line on pure white background",
+    "pose_desc": "Child standing steadily in tandem stance (one foot directly in front of the other) directly on a bright-yellow floor balance line, arms stretched out horizontally like an airplane holding still.",
+    "cues": "Small crisp black horizontal balance marks beside each outstretched hand."
+  },
+
+  {
+    "id": "EQ2-01", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 front-side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing with knees slightly soft, pushing a single bright pastel-orange soft rubber ball downward with both hands to bounce it once on the floor and catch it cleanly as it rebounds.",
+    "cues": "Crisp black vertical bounce arrow (↕) between the child's hands and the floor."
+  },
+  {
+    "id": "EQ2-02", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "front view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing tall and straight with a single bright-red fabric square beanbag balanced neatly on their right shoulder, head upright and arms slightly out for balance.",
+    "cues": "Subtle crisp black balance ticks beside the shoulder holding the red beanbag."
+  },
+  {
+    "id": "EQ2-03", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "socks",
+    "camera": "front 3/4 view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "Child in tall high-kneeling on the mat (white crew socks ONLY) with two small bright orange sports cones placed to the left and right sides; child rotates trunk to reach one hand across midline to tap the opposite orange cone.",
+    "cues": "Crisp black curved cross-body arrow (↷) from the reaching hand toward the opposite cone."
+  },
+  {
+    "id": "EQ2-04", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing tall with hands on hips, resting one foot lightly and steadily on top of a single low pastel-purple clinic step stool while balancing straight on the standing leg.",
+    "cues": "Small crisp black vertical stability lines beside the upright trunk."
+  },
+  {
+    "id": "EQ2-05", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Two bright pink hula hoops lined up flat on the floor in a row; child jumping forward with both feet together from the first hoop into the second hoop mid-air like a happy frog.",
+    "cues": "Crisp curved black hop arc arrow (↷) arching from the first pink hoop into the second."
+  },
+  {
+    "id": "EQ2-06", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "elevated 3/4 side view",
+    "surface": "single straight bright-yellow floor tape line on pure white background",
+    "pose_desc": "Child walking forward heel-to-toe carefully along a single straight bright-yellow floor balance line (front heel directly touching back toes), arms stretched wide for balance.",
+    "cues": "Crisp black forward arrows (→ →) along the yellow line."
+  },
+  {
+    "id": "EQ2-07", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing in gentle step-stance performing a smooth single-hand underhand toss with the right hand, lobbing a bright-red square beanbag toward a bright pink hula hoop target flat on the floor ahead.",
+    "cues": "Crisp curved black arc arrow (↷) from the throwing hand into the target pink hoop."
+  },
+  {
+    "id": "EQ2-08", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "elevated 35-degree 3/4 oblique view",
+    "surface": "subtle floor shadows on pure white background",
+    "pose_desc": "Three small bright orange sports cones spaced in a neat straight line on the floor; child jogging smoothly in a playful S-curve weaving around the cones.",
+    "cues": "Crisp black wavy S-shaped dashed path arrow curving around the three orange cones."
+  },
+  {
+    "id": "EQ2-09", "kind": "equip", "difficulty": "L2", "layout": "wide", "footwear": "sneakers",
+    "camera": "90-degree side profile",
+    "surface": "subtle light-gray floor shadows on continuous pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left ➡ Right, bold black arrow between panels). LEFT PANEL: Child stepping up onto a low pastel-purple clinic step stool with one foot planted on top and trailing foot pushing off the floor. RIGHT PANEL: Child standing tall with both feet planted securely on top of the low step stool.",
+    "cues": "Bold solid black transition arrow (➡) between left and right panels and small upward arrow (↑) on left."
+  },
+  {
+    "id": "EQ2-10", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "socks",
+    "camera": "90-degree side profile",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "Child lying supine on the mat (white crew socks ONLY, arms resting flat at sides for stability), gripping a single bright pastel-orange soft rubber ball securely between both ankles/feet and lifting both legs upward at ~60 degrees.",
+    "cues": "Two small crisp black upward arrows (↑) beneath the lifted legs and orange ball."
+  },
+  {
+    "id": "EQ2-11", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing upright looking happily upward, having just gently tossed a single bright pastel-orange soft rubber ball a little above head height while clapping both hands together in front of chest ready to catch it.",
+    "cues": "Crisp black up-and-down curved toss arrow beside the airborne orange ball and tiny clap ticks at the child's palms."
+  },
+  {
+    "id": "EQ2-12", "kind": "equip", "difficulty": "L2", "layout": "square", "footwear": "sneakers",
+    "camera": "front view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing directly inside the center of a single bright pink hula hoop lying flat on the floor, balancing on one leg like a steady flamingo with the other knee bent up and both arms stretched wide.",
+    "cues": "Small crisp black upward curved arrow beside the lifted foot."
+  },
+
+  {
+    "id": "EQ3-01", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "sneakers",
+    "camera": "front view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child balancing steadily on one leg (other knee lifted cleanly ~90 degrees, arms out for balance) while keeping a single bright-red fabric square beanbag balanced flat on top of their head.",
+    "cues": "Subtle crisp black balance ticks beside the head and lifted knee."
+  },
+  {
+    "id": "EQ3-02", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 front-side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child in an active slight knee-bend stance dribbling a single bright pastel-orange soft rubber basketball steadily with the right palm pushing downward toward the floor.",
+    "cues": "Crisp black vertical double arrow (↕) beside the bouncing orange ball."
+  },
+  {
+    "id": "EQ3-03", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "single straight bright-yellow floor tape line running front-to-back on pure white background",
+    "pose_desc": "Child jumping sideways with both feet together cleanly over a straight bright-yellow floor line, captured mid-hop with knees tucked slightly and arms swinging for rhythm.",
+    "cues": "Crisp black side-to-side curved arc arrow (↔) arching over the yellow floor line."
+  },
+  {
+    "id": "EQ3-04", "kind": "equip", "difficulty": "L3", "layout": "wide", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "subtle light-gray floor shadows on continuous pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left ➡ Right, bold black arrow between panels). LEFT PANEL: Child holding a bright pink hula hoop overhead and lowering it down over head and shoulders. RIGHT PANEL: Child stepping cleanly out of the pink hula hoop on the floor with both hands lifting the hoop back up.",
+    "cues": "Bold solid black transition arrow (➡) between panels plus downward arrow (↓) on left."
+  },
+  {
+    "id": "EQ3-05", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Two bright pink hula hoops lined flat on the floor; child hopping forward on ONE leg (right foot hopping, left knee tucked up cleanly) like hopscotch from the first hoop into the second hoop.",
+    "cues": "Crisp curved black hop arc arrow (↷) from the first pink hoop into the second."
+  },
+  {
+    "id": "EQ3-06", "kind": "equip", "difficulty": "L3", "layout": "wide", "footwear": "sneakers",
+    "camera": "90-degree side profile",
+    "surface": "subtle light-gray floor shadows on continuous pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left ➡ Right, bold black arrow between panels). LEFT PANEL: Child standing ready at the edge of a low pastel-purple clinic step stool, knees slightly bent preparing to jump off. RIGHT PANEL: Child landing softly on the floor in front of the stool with both feet together, knees bent in a steady ninja shock-absorbing squat, arms forward.",
+    "cues": "Bold solid black transition arrow (➡) between panels and curved jump-down arc arrow (↷) on the right."
+  },
+  {
+    "id": "EQ3-07", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "socks",
+    "camera": "3/4 side view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "Child in tall high-kneeling on the mat (white crew socks ONLY, hips off heels), drawing right arm back beside shoulder to perform a crisp overhand throw of a single bright-red square beanbag forward.",
+    "cues": "Crisp curved black overhand throw arc arrow (↷) forward from the red beanbag."
+  },
+  {
+    "id": "EQ3-08", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Two bright orange sports cones spaced apart on the floor; child running swiftly from the left cone toward the right cone while carrying a single bright-red square beanbag in hand to deliver it.",
+    "cues": "Crisp black forward speed arrow (→) pointing toward the right orange cone."
+  },
+  {
+    "id": "EQ3-09", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "socks",
+    "camera": "elevated 30-degree 3/4 side view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "Child lying prone on the mat (white crew socks ONLY, no shoes), lifting chest and head high off the mat while holding a single bright pastel-orange soft rubber ball straight out in front with both hands lifted off the mat like a superman.",
+    "cues": "Two small crisp black upward arrows (↑) beneath the lifted ball and arms."
+  },
+  {
+    "id": "EQ3-10", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "sneakers",
+    "camera": "elevated 3/4 side view",
+    "surface": "single straight bright-yellow floor tape line on pure white background",
+    "pose_desc": "Child carefully walking BACKWARDS along a single straight bright-yellow floor balance line, arms stretched out sideways for balance, glancing gently over one shoulder while stepping backward along the line.",
+    "cues": "Crisp black backward arrows (← ←) along the yellow tape line behind the child."
+  },
+  {
+    "id": "EQ3-11", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child taking an athletic running stride to kick a single bright pastel-orange soft rubber ball forward cleanly between two bright orange sports cones arranged as a mini goal ahead.",
+    "cues": "Crisp black forward shot arrow (→) from the orange ball straight between the two goal cones."
+  },
+  {
+    "id": "EQ3-12", "kind": "equip", "difficulty": "L3", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child standing safely on top of a sturdy low pastel-purple clinic step stool, balancing smoothly on one leg while lifting the other foot cleanly off the stool and stretching both arms wide like an airplane.",
+    "cues": "Small crisp black balance ticks beside both outstretched arms."
+  },
+
+  {
+    "id": "EQ4-01", "kind": "equip", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child balancing steadily on one leg (other knee raised cleanly) while performing a self-toss and catch with a single bright-red fabric square beanbag tossed gently into the air right in front of them.",
+    "cues": "Crisp black vertical up-and-down toss arrow (↕) beside the airborne red beanbag."
+  },
+  {
+    "id": "EQ4-02", "kind": "equip", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child in an athletic knee-bend crossover dribble stance bouncing a bright pastel-orange soft rubber ball diagonally in front of the body from left hand across to right hand.",
+    "cues": "Crisp black V-shaped crossover arrow beneath the orange ball between left and right hands."
+  },
+  {
+    "id": "EQ4-03", "kind": "equip", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "single straight bright-yellow floor tape line on pure white background",
+    "pose_desc": "Child standing in heel-to-toe tandem stance on a bright-yellow floor balance line, rising steadily onto tiptoes with hands on hips and focused calm concentration.",
+    "cues": "Small crisp black upward arrows (↑) beside the lifted heels."
+  },
+  {
+    "id": "EQ4-04", "kind": "equip", "difficulty": "L4", "layout": "wide", "footwear": "sneakers",
+    "camera": "front view",
+    "surface": "subtle light-gray floor shadows on continuous pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left ➡ Right, bold black arrow between panels). LEFT PANEL: Child jumping with both feet together inside a bright pink hula hoop flat on the floor. RIGHT PANEL: Child jumping both feet wide apart outside the left and right edges of the same pink hula hoop with arms raised overhead.",
+    "cues": "Bold solid black transition arrow (➡) between panels plus outward arrows beside feet on the right."
+  },
+  {
+    "id": "EQ4-05", "kind": "equip", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "elevated 3/4 front view",
+    "surface": "subtle light-gray floor shadows on pure white background",
+    "pose_desc": "Two bright orange sports cones spaced sideways on the floor; child in a low athletic side-shuffle crab stance stepping quickly sideways between the cones without crossing feet.",
+    "cues": "Crisp black horizontal bidirectional shuffle arrow (↔) along the floor between the two cones."
+  },
+  {
+    "id": "EQ4-06", "kind": "equip", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child doing energetic fast alternating toe-taps on the top edge of a low pastel-purple clinic step stool, right toe tapping top of stool with athletic running arms swinging dynamically.",
+    "cues": "Crisp black fast alternating up-down arrows (↕) beside the feet."
+  },
+  {
+    "id": "EQ4-07", "kind": "equip", "difficulty": "L4", "layout": "wide", "footwear": "socks",
+    "camera": "90-degree side profile",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left ➡ Right, bold black arrow between panels, white crew socks ONLY). LEFT PANEL: Child lying supine on the mat holding a bright pastel-orange soft rubber ball overhead in both hands with legs straight out. RIGHT PANEL: Child curling torso and legs up into a V-up crunch at the center, passing the orange ball cleanly from hands to feet.",
+    "cues": "Bold solid black transition arrow (➡) between panels and small inward curl arrows on the right."
+  },
+  {
+    "id": "EQ4-08", "kind": "equip", "difficulty": "L4", "layout": "square", "footwear": "socks",
+    "camera": "elevated 30-degree 3/4 side view",
+    "surface": "thin soft pale-blue clinic foam mat strip on pure white background",
+    "pose_desc": "Child in steady bird-dog quadruped balance on the mat (white crew socks ONLY), extending right arm straight forward and left leg straight backward level with the flat back while balancing a single bright-red fabric square beanbag flat on the middle of their back without dropping it.",
+    "cues": "Small crisp black forward arrow near extended hand and backward arrow near extended foot."
+  },
+  {
+    "id": "EQ4-09", "kind": "equip", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "single straight bright-yellow floor tape line running front-to-back on pure white background",
+    "pose_desc": "Child hopping laterally side-to-side on ONE leg (right foot hopping cleanly across the bright-yellow floor line, left knee tucked up, arms out for balance).",
+    "cues": "Crisp black side-to-side curved arc arrow (↔) arching over the yellow floor line."
+  },
+  {
+    "id": "EQ4-10", "kind": "equip", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "90-degree side profile",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child holding a clean straight-body incline plank with both palms planted firmly on top of a sturdy low pastel-purple clinic step stool and feet planted back on the floor, body forming a straight diagonal line from head to heels.",
+    "cues": "Subtle crisp black straight alignment dash line above the flat back."
+  },
+  {
+    "id": "EQ4-11", "kind": "equip", "difficulty": "L4", "layout": "wide", "footwear": "sneakers",
+    "camera": "3/4 side view",
+    "surface": "subtle light-gray floor shadows on continuous pure white background",
+    "pose_desc": "2-PANEL HORIZONTAL (Left ➡ Right, bold black arrow between panels). LEFT PANEL: Child placing both hands inside a bright pink hula hoop flat on the floor with feet stepped/jumped back outside the hoop in a strong plank. RIGHT PANEL: Child jumping upright inside the same pink hula hoop with both arms stretched high to the sky.",
+    "cues": "Bold solid black transition arrow (➡) between panels plus upward jump arrow (↑) on the right."
+  },
+  {
+    "id": "EQ4-12", "kind": "equip", "difficulty": "L4", "layout": "square", "footwear": "sneakers",
+    "camera": "front 3/4 view",
+    "surface": "subtle light-gray floor shadow on pure white background",
+    "pose_desc": "Child having tossed a bright pastel-orange soft rubber ball high above head, doing a quick playful clap-and-turn spin with eyes tracking the airborne ball ready to catch it.",
+    "cues": "Crisp black circular spin arrow around the child's waist plus vertical toss arrow beside the orange ball."
+  }
+]

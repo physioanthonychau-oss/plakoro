@@ -127,3 +127,15 @@ window.PLAKORO_DATA.getCoopExercisePool = function (difficulty, enabledEquipment
   const matched = all.filter((e) => e.difficulty === difficulty);
   return matched.length ? matched : all;
 };
+
+// 擴充運動（多人合作 CO* ＋ 學校器材 EQ*）標準化插畫清單（由 extra_art_autopilot.py 自動同步）
+window.PLAKORO_DATA.EXTRA_ART_MANIFEST = {
+  'CO2-03': { coop: true, layout: 'square' },
+  'CO2-04': { coop: true, layout: 'square' },
+  'CO3-01': { coop: true, layout: 'wide' },
+  'CO3-02': { coop: true, layout: 'square' },
+  'CO3-03': { coop: true, layout: 'square' },
+  'CO3-04': { coop: true, layout: 'square' },
+  'CO4-02': { coop: true, layout: 'square' },
+  'CO4-03': { coop: true, layout: 'wide' }
+};

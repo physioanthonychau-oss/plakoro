@@ -210,7 +210,7 @@ window.PLAKORO_DATA.EXERCISES = [
 ];
 
 // 標準化兒科物理治療動作插畫清單（支援 👦 男孩 / 👧 女孩雙套切換，存於 assets/exercises/boy/ 與 girl/）
-window.PLAKORO_DATA.EXERCISE_ART_VERSION = '51';
+window.PLAKORO_DATA.EXERCISE_ART_VERSION = '53';
 window.PLAKORO_DATA.EXERCISE_ART_MANIFEST = {
   'L1-01': { boy: true , girl: true , layout: 'square' },
   'L1-02': { boy: true , girl: true , layout: 'square' },
@@ -336,13 +336,21 @@ window.PLAKORO_DATA.EXERCISE_ART_MANIFEST = {
 
 window.PLAKORO_DATA.getExerciseArt = function (exerciseId, preferredGender) {
   const manifest = window.PLAKORO_DATA.EXERCISE_ART_MANIFEST || {};
-  const entry = manifest[exerciseId];
+  const extraManifest = window.PLAKORO_DATA.EXTRA_ART_MANIFEST || {};
+  const entry = manifest[exerciseId] || extraManifest[exerciseId];
   if (!entry) return null;
+  const v = window.PLAKORO_DATA.EXERCISE_ART_VERSION || '53';
+  if (entry.coop) {
+    return {
+      url: `assets/exercises/coop/${exerciseId}.jpg?v=${v}`,
+      layout: entry.layout || 'square',
+      gender: 'coop'
+    };
+  }
   const pref = preferredGender === 'girl' ? 'girl' : 'boy';
   const alt = pref === 'girl' ? 'boy' : 'girl';
   const chosen = entry[pref] ? pref : (entry[alt] ? alt : null);
   if (!chosen) return null;
-  const v = window.PLAKORO_DATA.EXERCISE_ART_VERSION || '49';
   return {
     url: `assets/exercises/${chosen}/${exerciseId}.jpg?v=${v}`,
     layout: entry.layout || 'square',
@@ -352,8 +360,10 @@ window.PLAKORO_DATA.getExerciseArt = function (exerciseId, preferredGender) {
 
 window.PLAKORO_DATA.getArtCoverageCount = function (preferredGender) {
   const manifest = window.PLAKORO_DATA.EXERCISE_ART_MANIFEST || {};
+  const extraManifest = window.PLAKORO_DATA.EXTRA_ART_MANIFEST || {};
   const pref = preferredGender === 'girl' ? 'girl' : 'boy';
-  return Object.values(manifest).filter((e) => e && e[pref]).length;
+  const allEntries = Object.values(manifest).concat(Object.values(extraManifest));
+  return allEntries.filter((e) => e && (e.coop || e[pref])).length;
 };
 
 // 依招式分階（tier 1/2/3）建立顯示標籤與建議劑量（動作本身已依招式強度精準抽取對應 intensity 1/2/3！）

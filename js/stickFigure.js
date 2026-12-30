@@ -588,7 +588,9 @@ window.PLAKORO_STICK = (function () {
       : null;
     if (art && art.url) {
       const wideCls = art.layout === 'wide' ? 'is-wide' : '';
-      const badgeLabel = art.gender === 'girl' ? '👧 女孩示範' : '👦 男孩示範';
+      const badgeLabel = art.gender === 'coop'
+        ? '🤝 雙人合作示範'
+        : (art.gender === 'girl' ? '👧 女孩示範' : '👦 男孩示範');
       return `
         <div class="exercise-art-wrap ${compact ? 'compact' : ''} ${wideCls}">
           <img src="${art.url}" alt="${exercise.name}" class="exercise-art-img" loading="lazy"/>
