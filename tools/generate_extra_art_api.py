@@ -234,10 +234,12 @@ def publish_changes(generated_n, push=False):
 
     html_p = os.path.join(PROJECT_DIR, "index.html")
     ex_js = os.path.join(PROJECT_DIR, "js", "data", "exercises.js")
-    nums = [int(n) for n in re.findall(r"\?v=(\d+)", open(html_p, encoding="utf-8").read())]
-    new_v = (max(nums) if nums else 53) + 1
-    open(html_p, "w", encoding="utf-8").write(re.sub(r"\?v=\d+", f"?v={new_v}", open(html_p, encoding="utf-8").read()))
-    open(ex_js, "w", encoding="utf-8").write(re.sub(r"(EXERCISE_ART_VERSION\s*=\s*')\d+(')", rf"\g<1>{new_v}\g<2>", open(ex_js, encoding="utf-8").read()))
+    html_txt = open(html_p, encoding="utf-8").read()
+    ex_txt = open(ex_js, encoding="utf-8").read()
+    nums = [int(n) for n in re.findall(r"\?v=(\d+)", html_txt)]
+    new_v = (max(nums) if nums else 54) + 1
+    open(html_p, "w", encoding="utf-8").write(re.sub(r"\?v=\d+", f"?v={new_v}", html_txt))
+    open(ex_js, "w", encoding="utf-8").write(re.sub(r"(EXERCISE_ART_VERSION\s*=\s*')\d+(')", rf"\g<1>{new_v}\g<2>", ex_txt))
     print(f"[BUMP] cache version -> v{new_v}", flush=True)
 
     if shutil.which("node"):
