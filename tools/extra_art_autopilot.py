@@ -105,7 +105,23 @@ def build_equip_prompt(spec, gender, style_label):
     )
 
 
-def pending_extra_queue(kind="all", levels=("L1", "L2", "L3", "L4"), genders=("boy", "girl"), ids=None):
+def in_inbox(inbox, folder, ex_id):
+    if not os.path.isdir(inbox):
+        return False
+    for entry in os.listdir(inbox):
+        low = entry.lower()
+        if not (low == folder or low.startswith(folder + "_") or low.startswith(folder + "-")):
+            continue
+        sub = os.path.join(inbox, entry)
+        if not os.path.isdir(sub):
+            continue
+        for fname in os.listdir(sub):
+            if re.search(rf"{re.escape(ex_id)}\.(png|jpe?g|webp)$", fname, re.I):
+                return True
+    return False
+
+
+def pending_extra_queue(kind="all", levels=("L1", "L2", "L3", "L4"), genders=("boy", "girl"), ids=None, inbox=None):
     specs = load_extra_specs()
     wanted = {i.upper() for i in ids} if ids else None
     q = []
@@ -117,11 +133,11 @@ def pending_extra_queue(kind="all", levels=("L1", "L2", "L3", "L4"), genders=("b
         if kind != "all" and s["kind"] != kind:
             continue
         if s["kind"] == "coop":
-            if not is_done("coop", s["id"]):
+            if not is_done("coop", s["id"]) and not (inbox and in_inbox(inbox, "coop", s["id"])):
                 q.append(("coop", s))
         else:
             for g in genders:
-                if not is_done(g, s["id"]):
+                if not is_done(g, s["id"]) and not (inbox and in_inbox(inbox, g, s["id"])):
                     q.append((g, s))
     return q
 
@@ -267,10 +283,15 @@ def run_item(folder, spec, args, log):
         if found:
             break
         if args.mode == "auto" and time.time() >= next_click:
-            r = G.click_download_button()
+            try:
+                r = G.click_download_button()
+            except subprocess.TimeoutExpired:
+                r = "TIMEOUT"
+            except Exception as exc:
+                r = f"ERR:{exc}"
             print(f"    download-button: {r}", flush=True)
             next_click = time.time() + args.retry_every
-            if r == "NOTFOUND":
+            if r in ("NOTFOUND", "TIMEOUT") or str(r).startswith("ERR"):
                 notfound_count += 1
                 if notfound_count >= 2 and not nudged:
                     G.notify(f"{folder}/{ex_id}: if image is ready, click Download in Gemini.app")
@@ -312,11 +333,12 @@ def main():
     ap.add_argument("--push", action="store_true")
     args = ap.parse_args()
 
+    inbox_path = os.path.expanduser(args.inbox)
     if args.publish_only:
-        import_and_publish(os.path.expanduser(args.inbox), push=args.push)
+        import_and_publish(inbox_path, push=args.push)
         return
 
-    q = pending_extra_queue(args.kind, args.levels, args.genders, args.ids)
+    q = pending_extra_queue(args.kind, args.levels, args.genders, args.ids, inbox=inbox_path)
     print(f"Pending extra art queue: {len(q)} item(s) (kind={args.kind}, levels={args.levels}, genders={args.genders})")
     for idx, (folder, s) in enumerate(q[:25], 1):
         print(f"  {idx:2d}. {folder}/{s['id']} ({s['difficulty']}, {s['layout']}, {s['footwear']})")
@@ -324,27 +346,32 @@ def main():
         print(f"  ... and {len(q) - 25} more")
 
     if args.dry_run or not q:
+        if args.publish and not args.dry_run:
+            import_and_publish(inbox_path, push=args.push)
         return
 
-    os.makedirs(os.path.expanduser(args.inbox), exist_ok=True)
-    log_path = os.path.join(os.path.expanduser(args.inbox), "_extra_autopilot_log.jsonl")
+    os.makedirs(inbox_path, exist_ok=True)
+    log_path = os.path.join(inbox_path, "_extra_autopilot_log.jsonl")
     ok_n = fail_streak = 0
-    with open(log_path, "a", encoding="utf-8") as log:
-        for folder, spec in q[:args.limit]:
-            ok = run_item(folder, spec, args, log)
-            if ok:
-                ok_n += 1
-                fail_streak = 0
-            else:
-                fail_streak += 1
-                if fail_streak >= 3:
-                    print("\n[STOP] 3 consecutive failures — stopping cleanly (daily cap or UI change).", flush=True)
-                    break
-            time.sleep(3)
-
-    print(f"\nRun complete: {ok_n}/{min(len(q), args.limit)} downloaded.")
-    if args.publish and ok_n > 0:
-        import_and_publish(os.path.expanduser(args.inbox), push=args.push)
+    try:
+        with open(log_path, "a", encoding="utf-8") as log:
+            for folder, spec in q[:args.limit]:
+                ok = run_item(folder, spec, args, log)
+                if ok:
+                    ok_n += 1
+                    fail_streak = 0
+                else:
+                    fail_streak += 1
+                    if fail_streak >= 3:
+                        print("\n[STOP] 3 consecutive failures — stopping cleanly (daily cap or UI change).", flush=True)
+                        break
+                time.sleep(3)
+    except KeyboardInterrupt:
+        print("\n[INTERRUPTED] Stopped by user — saving any downloaded images...", flush=True)
+    finally:
+        print(f"\nRun summary: {ok_n}/{min(len(q), args.limit)} downloaded in this run.")
+        if args.publish:
+            import_and_publish(inbox_path, push=args.push)
 
 
 if __name__ == "__main__":
