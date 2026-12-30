@@ -2112,3 +2112,368 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== 2v2 / 3v3 團隊對戰、器材與合體大招樣式 ==================== */
+.equip-picker-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff7ed 0%, #fefce8 100%);
+  border: 2px solid #fdba74;
+}
+.equip-pill {
+  font-size: 0.86rem;
+  padding: 8px 12px;
+}
+
+.slot-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.slot-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  text-align: left;
+  min-height: 50px;
+}
+.slot-tab.active {
+  background: #dbeafe;
+  border-color: #2563eb;
+  box-shadow: 0 3px 0 #93c5fd;
+}
+.slot-tab .poke-sprite {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.slot-tab-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.slot-tab-info strong {
+  font-size: 0.84rem;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slot-tab-info small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.slot-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.slot-name-input {
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f172a;
+  background: #fff;
+  min-height: 40px;
+}
+.slot-name-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* 2v2 / 3v3 固定對戰舞台 */
+.team-stage {
+  grid-template-columns: 1fr 66px 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+.team-col {
+  background: rgba(255, 255, 255, 0.88);
+  border: 2.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.team-col.team-blue { border-color: #60a5fa; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); }
+.team-col.team-red { border-color: #f87171; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%); }
+.team-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.team-col-name {
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: #1e293b;
+}
+.combo-mini-meter {
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #fef9c3;
+  color: #92400e;
+  border: 1.5px solid #facc15;
+  white-space: nowrap;
+}
+.combo-mini-meter.full {
+  background: linear-gradient(90deg, #facc15, #fb923c);
+  color: #fff;
+  border-color: #ea580c;
+  animation: perfectBanner 0.8s ease infinite alternate;
+}
+.shared-hp-wrap {
+  background: #fff;
+  border-radius: 10px;
+  padding: 4px 8px;
+  border: 1.5px solid #e2e8f0;
+}
+.team-roster-grid {
+  display: grid;
+  gap: 6px;
+}
+.team-roster-grid.size-2 { grid-template-columns: repeat(2, 1fr); }
+.team-roster-grid.size-3 { grid-template-columns: repeat(3, 1fr); }
+
+.team-fighter-card {
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 6px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  min-width: 0;
+}
+.team-fighter-card.active-turn {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.38);
+  transform: translateY(-2px);
+}
+.team-fighter-card.is-fainted {
+  opacity: 0.45;
+  filter: grayscale(0.8);
+}
+.tf-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+.tf-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tf-avatar .poke-sprite { width: 44px; height: 44px; object-fit: contain; }
+.tf-info { width: 100%; min-width: 0; }
+.tf-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.tf-name { font-size: 0.84rem; font-weight: 900; color: #0f172a; }
+.tf-sub {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tf-hp-txt { font-size: 0.68rem; font-weight: 800; color: #334155; }
+.tf-buffs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 3px;
+}
+.tf-buffs .status-chip { font-size: 0.62rem; padding: 1px 4px; }
+.mini-role-tag {
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 99px;
+}
+.mini-role-tag.turn { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+.mini-role-tag.fainted { background: #e2e8f0; color: #475569; }
+.mini-role-tag.atk { background: #fee2e2; color: #b91c1c; }
+.mini-role-tag.def { background: #e0f2fe; color: #0369a1; }
+.mini-role-tag.hit { background: #fce7f3; color: #9d174d; }
+
+/* 友情合體大招提示橫幅與彈窗 */
+.combo-ready-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fef08a 0%, #fed7aa 55%, #fbcfe8 100%);
+  border: 3px solid #f59e0b;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+  color: #7c2d12;
+}
+.combo-cta-btn {
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 0.98rem;
+  color: #fff;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  box-shadow: 0 4px 0 #b91c1c;
+}
+.modal-box.combo-modal {
+  border-color: #f59e0b;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%);
+}
+.combo-mates-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.combo-mate-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 99px;
+  background: #fef3c7;
+  border: 2px solid #fbbf24;
+  font-size: 0.82rem;
+  color: #78350f;
+}
+.combo-mate-chip .poke-sprite { width: 28px; height: 28px; }
+
+/* 目標選擇條（2v2 / 3v3 執行彈窗內一鍵切換目標／支援隊友） */
+.target-picker-bar {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.target-picker-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #334155;
+  margin-bottom: 6px;
+}
+.target-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.target-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid #cbd5e1;
+  min-height: 40px;
+  text-align: left;
+}
+.target-pill.active {
+  background: #dbeafe;
+  border-color: #2563eb;
+  box-shadow: 0 2px 0 #93c5fd;
+}
+.target-pill .poke-sprite { width: 30px; height: 30px; }
+.target-pill strong { display: block; font-size: 0.82rem; color: #0f172a; line-height: 1.15; }
+.target-pill small { display: block; font-size: 0.68rem; font-weight: 800; color: #475569; }
+
+/* T8：個別小朋友完成統計卡片 */
+.fighter-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.fighter-summary-card {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+}
+.fighter-summary-card.blue { border-color: #93c5fd; background: #eff6ff; }
+.fighter-summary-card.red { border-color: #fca5a5; background: #fef2f2; }
+
+/* 手機版（≤ 768px）2v2 / 3v3 超緊湊團隊舞台優化 */
+@media (max-width: 768px) {
+  .team-stage {
+    grid-template-columns: 1fr 30px 1fr;
+    gap: 4px;
+  }
+  .team-col {
+    padding: 5px 5px;
+    border-radius: 14px;
+    gap: 4px;
+  }
+  .team-col-name { font-size: 0.68rem; }
+  .combo-mini-meter { font-size: 0.6rem; padding: 1px 5px; }
+  .team-roster-grid.size-2,
+  .team-roster-grid.size-3 {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .team-fighter-card {
+    padding: 3px 5px;
+    border-radius: 10px;
+  }
+  .tf-top {
+    flex-direction: row;
+    text-align: left;
+    gap: 5px;
+  }
+  .tf-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .tf-avatar .poke-sprite { width: 30px; height: 30px; }
+  .tf-name-row { justify-content: flex-start; }
+  .tf-name { font-size: 0.74rem; }
+  .tf-sub { display: none; }
+  .tf-hp-txt { font-size: 0.62rem; }
+  .shared-hp-text { font-size: 0.64rem !important; gap: 4px; }
+  .tf-buffs { justify-content: flex-start; }
+  .mini-role-tag { font-size: 0.56rem; padding: 0 4px; }
+  .combo-ready-banner { padding: 9px 11px; gap: 8px; }
+  .combo-cta-btn { width: 100%; font-size: 0.9rem; padding: 9px 14px; }
+}

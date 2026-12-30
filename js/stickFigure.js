@@ -374,12 +374,190 @@ window.PLAKORO_STICK = (function () {
     trans_sit_stand: {
       a: { head:[100,84], neck:[100,102], hip:[100,144], lElbow:[80,116], lHand:[108,108], rElbow:[120,116], rHand:[92,108], lKnee:[72,148], lFoot:[96,158], rKnee:[128,148], rFoot:[104,158] },
       b: { head:[100,42], neck:[100,62], hip:[100,104], lElbow:[78,54], lHand:[72,28], rElbow:[122,54], rHand:[128,28], lKnee:[92,132], lFoot:[92,160], rKnee:[108,132], rFoot:[108,160], arrows:'<path d="M54 134 L54 90 M48 98 L54 88 L60 98" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>' }
+    },
+
+    // ==================== 學校／中心器材動作（6 類器材專屬動畫） ====================
+    eq_ball_roll: {
+      a: { head:[66,86], neck:[70,104], hip:[76,144], lElbow:[94,120], lHand:[114,136], rElbow:[92,126], rHand:[112,142], lKnee:[102,150], lFoot:[124,156], rKnee:[96,154], rFoot:[116,158], faceDir:'right', arrows:'<circle cx="136" cy="142" r="15" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><path d="M126 142 Q136 132 146 142" fill="none" stroke="#fff" stroke-width="2"/>' },
+      b: { head:[72,88], neck:[78,104], hip:[76,144], lElbow:[106,122], lHand:[130,136], rElbow:[104,128], rHand:[128,142], lKnee:[102,150], lFoot:[124,156], rKnee:[96,154], rFoot:[116,158], faceDir:'right', arrows:'<circle cx="164" cy="142" r="15" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><path d="M138 122 L162 122 M156 117 L164 122 L156 127" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>' }
+    },
+    eq_ball_bounce: {
+      a: { head:[92,42], neck:[92,62], hip:[92,104], lElbow:[74,80], lHand:[72,100], rElbow:[114,76], rHand:[130,90], lKnee:[86,134], lFoot:[86,160], rKnee:[100,134], rFoot:[100,160], faceDir:'right', arrows:'<circle cx="140" cy="108" r="14" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>' },
+      b: { head:[92,46], neck:[92,66], hip:[92,108], lElbow:[74,84], lHand:[72,102], rElbow:[116,86], rHand:[132,104], lKnee:[86,134], lFoot:[86,160], rKnee:[100,134], rFoot:[100,160], faceDir:'right', arrows:'<circle cx="140" cy="144" r="14" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><path d="M162 112 L162 140 M157 134 L162 142 L167 134" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>' }
+    },
+    eq_ball_overhead: {
+      a: { head:[100,52], neck:[100,70], hip:[100,112], lElbow:[78,86], lHand:[88,82], rElbow:[122,86], rHand:[112,82], lKnee:[92,136], lFoot:[92,160], rKnee:[108,136], rFoot:[108,160], arrows:'<circle cx="100" cy="80" r="13" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>' },
+      b: { head:[100,52], neck:[100,70], hip:[100,112], lElbow:[80,46], lHand:[88,26], rElbow:[120,46], rHand:[112,26], lKnee:[92,136], lFoot:[92,160], rKnee:[108,136], rFoot:[108,160], arrows:'<circle cx="100" cy="22" r="14" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><text x="134" y="34" font-size="16">✨</text>' }
+    },
+    eq_ball_kick: {
+      a: { head:[86,44], neck:[86,64], hip:[86,106], lElbow:[66,76], lHand:[54,90], rElbow:[106,76], rHand:[116,90], lKnee:[82,134], lFoot:[82,160], rKnee:[74,132], rFoot:[62,150], faceDir:'right', arrows:'<circle cx="130" cy="144" r="14" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>' },
+      b: { head:[86,44], neck:[86,64], hip:[86,106], lElbow:[64,74], lHand:[52,84], rElbow:[106,74], rHand:[118,84], lKnee:[82,134], lFoot:[82,160], rKnee:[108,128], rFoot:[124,142], faceDir:'right', arrows:'<circle cx="162" cy="130" r="14" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><path d="M132 136 L146 132" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="4,3"/>' }
+    },
+    eq_ball_feet: {
+      a: { head:[48,144], neck:[68,148], hip:[112,150], lElbow:[76,158], lHand:[96,158], rElbow:[80,154], rHand:[102,156], lKnee:[134,134], lFoot:[150,126], rKnee:[136,138], rFoot:[152,130], faceDir:'up', arrows:'<circle cx="158" cy="120" r="13" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>' },
+      b: { head:[48,144], neck:[68,148], hip:[112,150], lElbow:[76,158], lHand:[96,158], rElbow:[80,154], rHand:[102,156], lKnee:[122,114], lFoot:[130,86], rKnee:[126,118], rFoot:[134,90], faceDir:'up', arrows:'<circle cx="132" cy="76" r="13" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>' }
+    },
+    eq_beanbag_head: {
+      a: { head:[100,48], neck:[100,66], hip:[100,108], lElbow:[74,68], lHand:[52,66], rElbow:[126,68], rHand:[148,66], lKnee:[94,134], lFoot:[94,160], rKnee:[106,134], rFoot:[106,160], arrows:'<rect x="86" y="24" width="28" height="11" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>' },
+      b: { head:[100,46], neck:[100,64], hip:[100,106], lElbow:[72,62], lHand:[50,58], rElbow:[128,62], rHand:[150,58], lKnee:[94,134], lFoot:[94,160], rKnee:[122,120], rFoot:[114,138], arrows:'<rect x="86" y="22" width="28" height="11" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/><text x="134" y="34" font-size="15">👑</text>' }
+    },
+    eq_beanbag_toss: {
+      a: { head:[76,46], neck:[76,66], hip:[76,108], lElbow:[62,84], lHand:[58,100], rElbow:[92,88], rHand:[104,104], lKnee:[70,134], lFoot:[70,160], rKnee:[84,134], rFoot:[84,160], faceDir:'right', arrows:'<rect x="98" y="100" width="18" height="10" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><ellipse cx="158" cy="156" rx="22" ry="7" fill="none" stroke="#db2777" stroke-width="4"/>' },
+      b: { head:[78,44], neck:[78,64], hip:[78,106], lElbow:[62,84], lHand:[58,100], rElbow:[100,66], rHand:[116,52], lKnee:[70,134], lFoot:[70,160], rKnee:[86,134], rFoot:[88,160], faceDir:'right', arrows:'<path d="M118 52 Q144 40 158 144" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,4"/><rect x="138" y="68" width="18" height="10" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><ellipse cx="158" cy="156" rx="22" ry="7" fill="none" stroke="#db2777" stroke-width="4"/>' }
+    },
+    eq_hoop_step: {
+      a: { head:[82,44], neck:[82,64], hip:[82,106], lElbow:[64,78], lHand:[54,90], rElbow:[100,78], rHand:[110,90], lKnee:[76,134], lFoot:[74,160], rKnee:[104,118], rFoot:[114,144], faceDir:'right', arrows:'<ellipse cx="122" cy="158" rx="34" ry="9" fill="none" stroke="#ec4899" stroke-width="5"/>' },
+      b: { head:[118,44], neck:[118,64], hip:[118,106], lElbow:[100,78], lHand:[90,90], rElbow:[136,78], rHand:[146,90], lKnee:[112,134], lFoot:[112,160], rKnee:[124,134], rFoot:[124,160], arrows:'<ellipse cx="122" cy="158" rx="34" ry="9" fill="none" stroke="#ec4899" stroke-width="5"/>' }
+    },
+    eq_hoop_jump: {
+      a: { head:[76,60], neck:[76,78], hip:[76,118], lElbow:[58,94], lHand:[52,110], rElbow:[94,94], rHand:[102,110], lKnee:[68,140], lFoot:[70,160], rKnee:[84,140], rFoot:[82,160], faceDir:'right', arrows:'<ellipse cx="134" cy="158" rx="32" ry="9" fill="none" stroke="#ec4899" stroke-width="5"/>' },
+      b: { head:[122,28], neck:[122,46], hip:[122,86], lElbow:[100,38], lHand:[92,20], rElbow:[144,38], rHand:[152,20], lKnee:[114,112], lFoot:[116,134], rKnee:[130,112], rFoot:[128,134], arrows:'<ellipse cx="134" cy="158" rx="32" ry="9" fill="none" stroke="#ec4899" stroke-width="5"/><path d="M84 128 Q106 86 126 116" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4,3"/>' }
+    },
+    eq_hoop_oneleg: {
+      a: { head:[100,42], neck:[100,62], hip:[100,104], lElbow:[74,64], lHand:[54,60], rElbow:[126,64], rHand:[146,60], lKnee:[96,134], lFoot:[96,158], rKnee:[122,120], rFoot:[114,138], arrows:'<ellipse cx="100" cy="158" rx="38" ry="9" fill="none" stroke="#ec4899" stroke-width="5"/>' },
+      b: { head:[100,32], neck:[100,52], hip:[100,94], lElbow:[74,48], lHand:[58,34], rElbow:[126,48], rHand:[142,34], lKnee:[96,120], lFoot:[96,144], rKnee:[122,108], rFoot:[114,126], arrows:'<ellipse cx="100" cy="158" rx="38" ry="9" fill="none" stroke="#ec4899" stroke-width="5"/>' }
+    },
+    eq_cone_touch: {
+      a: { head:[76,46], neck:[76,66], hip:[76,108], lElbow:[58,84], lHand:[54,102], rElbow:[94,82], rHand:[108,94], lKnee:[70,134], lFoot:[68,160], rKnee:[84,134], rFoot:[86,160], faceDir:'right', arrows:'<polygon points="146,126 132,160 160,160" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/><line x1="138" y1="146" x2="154" y2="146" stroke="#fff" stroke-width="3"/>' },
+      b: { head:[106,62], neck:[102,80], hip:[92,116], lElbow:[74,94], lHand:[66,110], rElbow:[120,104], rHand:[142,124], lKnee:[82,138], lFoot:[76,160], rKnee:[104,138], rFoot:[108,160], faceDir:'right', arrows:'<polygon points="146,126 132,160 160,160" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/><line x1="138" y1="146" x2="154" y2="146" stroke="#fff" stroke-width="3"/>' }
+    },
+    eq_cone_weave: {
+      a: { head:[72,44], neck:[74,64], hip:[78,104], lElbow:[56,74], lHand:[48,60], rElbow:[96,76], rHand:[108,88], lKnee:[66,130], lFoot:[56,154], rKnee:[94,120], rFoot:[96,144], faceDir:'right', arrows:'<polygon points="118,132 108,160 128,160" fill="#f97316" stroke="#c2410c" stroke-width="2"/><polygon points="164,132 154,160 174,160" fill="#f97316" stroke="#c2410c" stroke-width="2"/>' },
+      b: { head:[138,44], neck:[138,64], hip:[136,104], lElbow:[118,76], lHand:[108,88], rElbow:[156,74], rHand:[166,60], lKnee:[122,122], lFoot:[118,146], rKnee:[148,132], rFoot:[154,156], faceDir:'right', arrows:'<polygon points="118,132 108,160 128,160" fill="#f97316" stroke="#c2410c" stroke-width="2"/><polygon points="164,132 154,160 174,160" fill="#f97316" stroke="#c2410c" stroke-width="2"/>' }
+    },
+    eq_line_walk: {
+      a: { head:[86,42], neck:[86,62], hip:[86,104], lElbow:[62,64], lHand:[42,62], rElbow:[110,64], rHand:[130,62], lKnee:[78,132], lFoot:[72,158], rKnee:[96,132], rFoot:[102,158], faceDir:'right', arrows:'<line x1="22" y1="160" x2="178" y2="160" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>' },
+      b: { head:[114,42], neck:[114,62], hip:[114,104], lElbow:[90,64], lHand:[70,62], rElbow:[138,64], rHand:[158,62], lKnee:[106,132], lFoot:[102,158], rKnee:[124,132], rFoot:[130,158], faceDir:'right', arrows:'<line x1="22" y1="160" x2="178" y2="160" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>' }
+    },
+    eq_line_hold: {
+      a: { head:[100,40], neck:[100,60], hip:[100,102], lElbow:[72,62], lHand:[48,60], rElbow:[128,62], rHand:[152,60], lKnee:[92,132], lFoot:[88,158], rKnee:[108,132], rFoot:[112,158], arrows:'<line x1="24" y1="160" x2="176" y2="160" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>' },
+      b: { head:[100,32], neck:[100,52], hip:[100,94], lElbow:[72,56], lHand:[48,54], rElbow:[128,56], rHand:[152,54], lKnee:[94,126], lFoot:[92,156], rKnee:[106,126], rFoot:[108,156], arrows:'<line x1="24" y1="160" x2="176" y2="160" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><text x="148" y="42" font-size="16">⭐</text>' }
+    },
+    eq_line_jump: {
+      a: { head:[76,46], neck:[76,66], hip:[76,108], lElbow:[58,82], lHand:[52,98], rElbow:[94,82], rHand:[100,98], lKnee:[70,134], lFoot:[70,160], rKnee:[82,134], rFoot:[82,160], arrows:'<line x1="100" y1="146" x2="100" y2="166" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>' },
+      b: { head:[124,34], neck:[124,54], hip:[124,96], lElbow:[104,54], lHand:[96,38], rElbow:[144,54], rHand:[152,38], lKnee:[118,124], lFoot:[118,148], rKnee:[130,124], rFoot:[130,148], arrows:'<line x1="100" y1="146" x2="100" y2="166" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><path d="M78 122 Q100 94 122 122" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="4,3"/>' }
+    },
+    eq_bench_tap: {
+      a: { head:[82,42], neck:[82,62], hip:[82,104], lElbow:[64,76], lHand:[56,92], rElbow:[100,76], rHand:[108,92], lKnee:[76,134], lFoot:[76,160], rKnee:[104,116], rFoot:[118,134], faceDir:'right', arrows:'<rect x="114" y="136" width="52" height="24" rx="5" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>' },
+      b: { head:[82,42], neck:[82,62], hip:[82,104], lElbow:[64,76], lHand:[56,92], rElbow:[100,76], rHand:[108,92], lKnee:[104,116], lFoot:[118,134], rKnee:[86,134], rFoot:[86,160], faceDir:'right', arrows:'<rect x="114" y="136" width="52" height="24" rx="5" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>' }
+    },
+    eq_bench_step: {
+      a: { head:[78,44], neck:[78,64], hip:[78,106], lElbow:[60,78], lHand:[52,92], rElbow:[96,78], rHand:[104,92], lKnee:[74,134], lFoot:[74,160], rKnee:[104,118], rFoot:[124,134], faceDir:'right', arrows:'<rect x="112" y="136" width="56" height="24" rx="5" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>' },
+      b: { head:[136,24], neck:[136,44], hip:[136,84], lElbow:[114,50], lHand:[104,36], rElbow:[158,50], rHand:[168,36], lKnee:[130,110], lFoot:[130,134], rKnee:[142,110], rFoot:[142,134], arrows:'<rect x="112" y="136" width="56" height="24" rx="5" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>' }
+    },
+    eq_bench_sitstand: {
+      a: { head:[96,68], neck:[96,86], hip:[94,124], lElbow:[76,102], lHand:[90,108], rElbow:[114,102], rHand:[100,108], lKnee:[116,126], lFoot:[118,160], rKnee:[124,126], rFoot:[126,160], faceDir:'right', arrows:'<rect x="64" y="128" width="48" height="32" rx="5" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>' },
+      b: { head:[116,38], neck:[116,58], hip:[116,100], lElbow:[96,48], lHand:[92,24], rElbow:[136,48], rHand:[140,24], lKnee:[112,130], lFoot:[114,160], rKnee:[122,130], rFoot:[124,160], arrows:'<rect x="64" y="128" width="48" height="32" rx="5" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>' }
+    },
+    eq_bench_plank: {
+      a: { head:[136,84], neck:[122,94], hip:[80,114], lElbow:[128,116], lHand:[130,134], rElbow:[136,116], rHand:[138,134], lKnee:[56,136], lFoot:[36,158], rKnee:[60,138], rFoot:[40,158], faceDir:'right', arrows:'<rect x="122" y="136" width="48" height="24" rx="5" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>' },
+      b: { head:[136,82], neck:[122,92], hip:[80,112], lElbow:[128,114], lHand:[130,134], rElbow:[140,104], rHand:[126,96], lKnee:[56,136], lFoot:[36,158], rKnee:[60,138], rFoot:[40,158], faceDir:'right', arrows:'<rect x="122" y="136" width="48" height="24" rx="5" fill="#c084fc" stroke="#6b21a8" stroke-width="3"/>' }
+    }
+  };
+
+  // ==================== 多人合作雙人火柴人專屬場景（2 格動態） ====================
+  function drawPartner(p, shirtColor) {
+    return drawPose(p, { stroke: '#1e293b', armAccent: shirtColor, legAccent: '#f97316' })
+      .replace(/stroke="#38bdf8"/g, `stroke="${shirtColor}"`);
+  }
+
+  const COOP_SCENES = {
+    coop_highfive: {
+      a: () =>
+        drawPartner({ head:[62,64], neck:[62,82], hip:[62,120], lElbow:[46,96], lHand:[42,110], rElbow:[78,96], rHand:[88,104], lKnee:[54,140], lFoot:[54,160], rKnee:[70,140], rFoot:[70,160], faceDir:'right', headR:13 }, '#38bdf8') +
+        drawPartner({ head:[138,64], neck:[138,82], hip:[138,120], lElbow:[122,96], lHand:[112,104], rElbow:[154,96], rHand:[158,110], lKnee:[130,140], lFoot:[130,160], rKnee:[146,140], rFoot:[146,160], faceDir:'left', headR:13 }, '#fb7185'),
+      b: () =>
+        drawPartner({ head:[64,34], neck:[64,52], hip:[64,92], lElbow:[46,54], lHand:[40,38], rElbow:[82,42], rHand:[98,28], lKnee:[56,118], lFoot:[56,140], rKnee:[72,118], rFoot:[72,140], faceDir:'right', headR:13 }, '#38bdf8') +
+        drawPartner({ head:[136,34], neck:[136,52], hip:[136,92], lElbow:[118,42], lHand:[102,28], rElbow:[154,54], rHand:[160,38], lKnee:[128,118], lFoot:[128,140], rKnee:[144,118], rFoot:[144,140], faceDir:'left', headR:13 }, '#fb7185') +
+        '<text x="90" y="24" font-size="18">✨</text>'
+    },
+    coop_rowboat: {
+      a: () =>
+        drawPartner({ head:[56,92], neck:[60,108], hip:[66,144], lElbow:[80,118], lHand:[98,118], rElbow:[82,122], rHand:[100,122], lKnee:[88,150], lFoot:[102,158], rKnee:[84,154], rFoot:[98,158], faceDir:'right', headR:13 }, '#38bdf8') +
+        drawPartner({ head:[152,98], neck:[146,112], hip:[134,144], lElbow:[122,122], lHand:[102,122], rElbow:[120,118], rHand:[100,118], lKnee:[112,150], lFoot:[102,158], rKnee:[116,154], rFoot:[104,158], faceDir:'left', headR:13 }, '#fb7185'),
+      b: () =>
+        drawPartner({ head:[46,98], neck:[54,112], hip:[66,144], lElbow:[76,120], lHand:[98,120], rElbow:[78,124], rHand:[100,124], lKnee:[88,150], lFoot:[102,158], rKnee:[84,154], rFoot:[98,158], faceDir:'right', headR:13 }, '#38bdf8') +
+        drawPartner({ head:[142,90], neck:[138,106], hip:[134,144], lElbow:[118,120], lHand:[100,120], rElbow:[120,124], rHand:[102,124], lKnee:[112,150], lFoot:[102,158], rKnee:[116,154], rFoot:[104,158], faceDir:'left', headR:13 }, '#fb7185') +
+        '<text x="90" y="96" font-size="16">🚣</text>'
+    },
+    coop_circle_hold: {
+      a: () =>
+        drawPartner({ head:[62,48], neck:[62,66], hip:[62,108], lElbow:[46,78], lHand:[36,88], rElbow:[80,76], rHand:[100,76], lKnee:[56,134], lFoot:[56,160], rKnee:[68,134], rFoot:[68,160], headR:13 }, '#38bdf8') +
+        drawPartner({ head:[138,48], neck:[138,66], hip:[138,108], lElbow:[120,76], lHand:[100,76], rElbow:[154,78], rHand:[164,88], lKnee:[132,134], lFoot:[132,160], rKnee:[144,134], rFoot:[144,160], headR:13 }, '#fb7185'),
+      b: () =>
+        drawPartner({ head:[62,38], neck:[62,56], hip:[62,98], lElbow:[44,48], lHand:[36,28], rElbow:[80,44], rHand:[100,32], lKnee:[56,128], lFoot:[56,156], rKnee:[68,128], rFoot:[68,156], headR:13 }, '#38bdf8') +
+        drawPartner({ head:[138,38], neck:[138,56], hip:[138,98], lElbow:[120,44], lHand:[100,32], rElbow:[156,48], rHand:[164,28], lKnee:[132,128], lFoot:[132,156], rKnee:[144,128], rFoot:[144,156], headR:13 }, '#fb7185') +
+        '<text x="90" y="24" font-size="16">💛</text>'
+    },
+    coop_mirror_balance: {
+      a: () =>
+        drawPartner({ head:[64,46], neck:[64,64], hip:[64,106], lElbow:[44,68], lHand:[26,64], rElbow:[82,72], rHand:[100,74], lKnee:[60,134], lFoot:[60,160], rKnee:[46,122], rFoot:[52,140], headR:13 }, '#38bdf8') +
+        drawPartner({ head:[136,46], neck:[136,64], hip:[136,106], lElbow:[118,72], lHand:[100,74], rElbow:[156,68], rHand:[174,64], lKnee:[140,134], lFoot:[140,160], rKnee:[154,122], rFoot:[148,140], headR:13 }, '#fb7185'),
+      b: () =>
+        drawPartner({ head:[62,44], neck:[62,62], hip:[64,104], lElbow:[42,60], lHand:[24,54], rElbow:[82,70], rHand:[100,72], lKnee:[60,134], lFoot:[60,160], rKnee:[42,116], rFoot:[48,136], headR:13 }, '#38bdf8') +
+        drawPartner({ head:[138,44], neck:[138,62], hip:[136,104], lElbow:[118,70], lHand:[100,72], rElbow:[158,60], rHand:[176,54], lKnee:[140,134], lFoot:[140,160], rKnee:[158,116], rFoot:[152,136], headR:13 }, '#fb7185') +
+        '<text x="91" y="42" font-size="16">⭐</text>'
+    },
+    coop_superman: {
+      a: () =>
+        drawPartner({ head:[44,98], neck:[58,104], hip:[90,114], lElbow:[32,102], lHand:[20,96], rElbow:[36,108], rHand:[24,104], lKnee:[108,116], lFoot:[122,112], rKnee:[106,120], rFoot:[120,118], faceDir:'left', headR:11 }, '#38bdf8') +
+        drawPartner({ head:[156,126], neck:[142,132], hip:[110,142], lElbow:[168,130], lHand:[180,124], rElbow:[164,136], rHand:[176,132], lKnee:[92,144], lFoot:[78,140], rKnee:[94,148], rFoot:[80,146], faceDir:'right', headR:11 }, '#fb7185'),
+      b: () =>
+        drawPartner({ head:[44,90], neck:[58,98], hip:[90,114], lElbow:[30,86], lHand:[18,78], rElbow:[34,92], rHand:[22,86], lKnee:[108,108], lFoot:[122,100], rKnee:[106,112], rFoot:[120,106], faceDir:'left', headR:11 }, '#38bdf8') +
+        drawPartner({ head:[156,118], neck:[142,126], hip:[110,142], lElbow:[170,114], lHand:[182,106], rElbow:[166,120], rHand:[178,114], lKnee:[92,136], lFoot:[78,128], rKnee:[94,140], rFoot:[80,134], faceDir:'right', headR:11 }, '#fb7185') +
+        '<text x="90" y="68" font-size="18">🦸</text>'
+    },
+    coop_back_stand: {
+      a: () =>
+        drawPartner({ head:[84,90], neck:[86,106], hip:[88,144], lElbow:[96,118], lHand:[100,126], rElbow:[74,122], rHand:[68,136], lKnee:[68,146], lFoot:[58,160], rKnee:[72,150], rFoot:[62,160], faceDir:'left', headR:13 }, '#38bdf8') +
+        drawPartner({ head:[116,90], neck:[114,106], hip:[112,144], lElbow:[104,118], lHand:[100,126], rElbow:[126,122], rHand:[132,136], lKnee:[132,146], lFoot:[142,160], rKnee:[128,150], rFoot:[138,160], faceDir:'right', headR:13 }, '#fb7185'),
+      b: () =>
+        drawPartner({ head:[84,46], neck:[86,64], hip:[88,106], lElbow:[96,80], lHand:[100,90], rElbow:[72,82], rHand:[66,98], lKnee:[82,134], lFoot:[80,160], rKnee:[88,134], rFoot:[86,160], faceDir:'left', headR:13 }, '#38bdf8') +
+        drawPartner({ head:[116,46], neck:[114,64], hip:[112,106], lElbow:[104,80], lHand:[100,90], rElbow:[128,82], rHand:[134,98], lKnee:[118,134], lFoot:[120,160], rKnee:[112,134], rFoot:[114,160], faceDir:'right', headR:13 }, '#fb7185')
+    },
+    coop_plank_clap: {
+      a: () =>
+        drawPartner({ head:[82,100], neck:[70,108], hip:[42,126], lElbow:[74,132], lHand:[76,158], rElbow:[78,132], rHand:[80,158], lKnee:[30,142], lFoot:[20,158], rKnee:[34,144], rFoot:[24,158], faceDir:'right', headR:11 }, '#38bdf8') +
+        drawPartner({ head:[118,100], neck:[130,108], hip:[158,126], lElbow:[126,132], lHand:[124,158], rElbow:[122,132], rHand:[120,158], lKnee:[170,142], lFoot:[180,158], rKnee:[166,144], rFoot:[176,158], faceDir:'left', headR:11 }, '#fb7185'),
+      b: () =>
+        drawPartner({ head:[82,98], neck:[70,106], hip:[42,124], lElbow:[74,132], lHand:[76,158], rElbow:[88,118], rHand:[100,114], lKnee:[30,142], lFoot:[20,158], rKnee:[34,144], rFoot:[24,158], faceDir:'right', headR:11 }, '#38bdf8') +
+        drawPartner({ head:[118,98], neck:[130,106], hip:[158,124], lElbow:[126,132], lHand:[124,158], rElbow:[112,118], rHand:[100,114], lKnee:[170,142], lFoot:[180,158], rKnee:[166,144], rFoot:[176,158], faceDir:'left', headR:11 }, '#fb7185') +
+        '<text x="90" y="90" font-size="16">👏</text>'
+    },
+    coop_tunnel: {
+      a: () =>
+        drawPartner({ head:[136,102], neck:[124,96], hip:[84,90], lElbow:[128,126], lHand:[130,158], rElbow:[136,126], rHand:[138,158], lKnee:[68,124], lFoot:[54,158], rKnee:[72,124], rFoot:[60,158], faceDir:'right', headR:12 }, '#fb7185') +
+        drawPartner({ head:[44,132], neck:[34,138], hip:[18,144], lElbow:[40,150], lHand:[44,158], rElbow:[36,152], rHand:[40,158], lKnee:[22,154], lFoot:[12,158], rKnee:[20,156], rFoot:[10,158], faceDir:'right', headR:10 }, '#38bdf8'),
+      b: () =>
+        drawPartner({ head:[136,102], neck:[124,96], hip:[84,90], lElbow:[128,126], lHand:[130,158], rElbow:[136,126], rHand:[138,158], lKnee:[68,124], lFoot:[54,158], rKnee:[72,124], rFoot:[60,158], faceDir:'right', headR:12 }, '#fb7185') +
+        drawPartner({ head:[108,132], neck:[96,138], hip:[78,144], lElbow:[104,150], lHand:[108,158], rElbow:[100,152], rHand:[104,158], lKnee:[82,154], lFoot:[72,158], rKnee:[80,156], rFoot:[70,158], faceDir:'right', headR:10 }, '#38bdf8')
+    },
+    coop_ball_pass: {
+      a: () =>
+        drawPartner({ head:[50,52], neck:[50,70], hip:[50,110], lElbow:[64,84], lHand:[78,86], rElbow:[62,90], rHand:[76,92], lKnee:[44,134], lFoot:[44,160], rKnee:[56,134], rFoot:[56,160], faceDir:'right', headR:13 }, '#38bdf8') +
+        drawPartner({ head:[150,52], neck:[150,70], hip:[150,110], lElbow:[136,84], lHand:[122,86], rElbow:[138,90], rHand:[124,92], lKnee:[144,134], lFoot:[144,160], rKnee:[156,134], rFoot:[156,160], faceDir:'left', headR:13 }, '#fb7185') +
+        '<circle cx="88" cy="88" r="12" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>',
+      b: () =>
+        drawPartner({ head:[50,52], neck:[50,70], hip:[50,110], lElbow:[66,82], lHand:[82,80], rElbow:[64,88], rHand:[80,86], lKnee:[44,134], lFoot:[44,160], rKnee:[56,134], rFoot:[56,160], faceDir:'right', headR:13 }, '#38bdf8') +
+        drawPartner({ head:[150,52], neck:[150,70], hip:[150,110], lElbow:[134,82], lHand:[118,80], rElbow:[136,88], rHand:[120,86], lKnee:[144,134], lFoot:[144,160], rKnee:[156,134], rFoot:[156,160], faceDir:'left', headR:13 }, '#fb7185') +
+        '<circle cx="114" cy="86" r="12" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/><path d="M88 70 Q100 60 112 70" fill="none" stroke="#f59e0b" stroke-width="2.5"/>'
     }
   };
 
   function getStickFigureSvg(poseKey, compact) {
-    const def = POSES[poseKey] || POSES.stand_tree;
     const cls = compact ? 'stick-svg stick-compact' : 'stick-svg';
+    if (COOP_SCENES[poseKey]) {
+      const sc = COOP_SCENES[poseKey];
+      return `
+        <svg viewBox="0 0 200 180" class="${cls}" role="img" aria-label="多人合作動作示範">
+          <rect x="10" y="158" width="180" height="14" rx="7" fill="#fde68a" opacity="0.85"/>
+          <line x1="16" y1="164" x2="184" y2="164" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,6" opacity="0.7"/>
+          <g class="stick-frame-a">${sc.a()}</g>
+          <g class="stick-frame-b">${sc.b()}</g>
+        </svg>
+      `;
+    }
+    const def = POSES[poseKey] || POSES.stand_tree;
     return `
       <svg viewBox="0 0 200 180" class="${cls}" role="img" aria-label="可愛火柴人動作示範">
         <!-- 柔軟地墊背景 -->
